@@ -1,0 +1,517 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-cart-check 0.1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/Testi.php:90
+msgid "Another component changed this price by %s. Not seen: which rule did it."
+msgstr ""
+
+#: dominio/Testi.php:114
+msgid "Another component removed, added or repriced shipping rates for this package. Not seen: which rule did it."
+msgstr ""
+
+#: admin/Pagina.php:79
+msgid "Build a test cart and the plugin computes it in memory, step by step, with the source of each step. It creates no order, saves no cart and sends no email."
+msgstr ""
+
+#: dominio/Testi.php:30
+msgid "Change by another component"
+msgstr ""
+
+#: dominio/Testi.php:49
+msgid "Check the coupon conditions, its dates and the products it covers."
+msgstr ""
+
+#: dominio/Testi.php:57
+msgid "Check the currency first, then the steps that change the amount."
+msgstr ""
+
+#: dominio/Testi.php:47
+msgid "Check the product or the variation and its price in the catalogue."
+msgstr ""
+
+#: dominio/Testi.php:53
+msgid "Check the products and the plugin that splits the cart into packages."
+msgstr ""
+
+#: dominio/Testi.php:48
+msgid "Check the role and the price list that another plugin assigns to it."
+msgstr ""
+
+#: dominio/Testi.php:54
+msgid "Check the shipping zone, the country and the method chosen."
+msgstr ""
+
+#: dominio/Testi.php:52
+msgid "Check the tax class, the destination and the rounding in the tax settings."
+msgstr ""
+
+#: dominio/Testi.php:51
+msgid "Check which plugin adds fees or changes prices in the cart."
+msgstr ""
+
+#: dominio/Testi.php:38
+msgid "Checkout"
+msgstr ""
+
+#: admin/Pagina.php:106
+msgid "City (if your settings ask for it)"
+msgstr ""
+
+#: dominio/Testi.php:50
+msgid "Compare the rules of your plugins on the same cart."
+msgstr ""
+
+#: dominio/Testi.php:29
+msgid "Coupon"
+msgstr ""
+
+#: admin/Pagina.php:92
+msgid "Coupon code (optional)"
+msgstr ""
+
+#: admin/Pagina.php:99
+msgid "Destination country"
+msgstr ""
+
+#: dominio/Testi.php:132
+msgid "During the test no database write, email or network request was attempted."
+msgstr ""
+
+#: dominio/Testi.php:37
+msgid "Expected total"
+msgstr ""
+
+#: admin/Pagina.php:108
+msgid "Expected total, in the shop currency (optional)"
+msgstr ""
+
+#: dominio/Testi.php:31
+msgid "Fees"
+msgstr ""
+
+#: dominio/Testi.php:55
+msgid "Fill in the destination of the test, or check the zones and their methods."
+msgstr ""
+
+#: dominio/Testi.php:124
+msgid "For %1$s the calculation includes %2$s of tax."
+msgstr ""
+
+#: admin/Pagina.php:94
+msgid "Guest"
+msgstr ""
+
+#: dominio/Testi.php:143
+msgid "In the WooCommerce cart, line %1$d changes by %2$s. Not seen: which rule did it."
+msgstr ""
+
+#: admin/Pagina.php:78
+msgid "Kat3x Cart Check"
+msgstr ""
+
+#: dominio/Testi.php:87
+msgid "Line %1$d comes to %2$s before discounts."
+msgstr ""
+
+#: dominio/Testi.php:113
+msgid "More information is needed to look up shipping rates."
+msgstr ""
+
+#: dominio/Testi.php:17
+msgid "Needs review"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: dominio/Testi.php:136
+msgid "No expected total was given."
+msgstr ""
+
+#: dominio/Testi.php:16
+msgid "No issue seen"
+msgstr ""
+
+#: dominio/Testi.php:92
+msgid "No other plugin changes product prices here, so the role of the test does not change them."
+msgstr ""
+
+#: dominio/Testi.php:109
+msgid "No plugin adds fees to the cart, so there are no fees."
+msgstr ""
+
+#: dominio/Testi.php:102
+msgid "No product of the test is covered by this coupon."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/Testi.php:19
+msgid "Not applicable"
+msgstr ""
+
+#: dominio/Testi.php:18
+msgid "Not seen"
+msgstr ""
+
+#: dominio/Testi.php:141
+msgid "Not seen: WooCommerce could not compute the same cart in memory, so rules that other plugins apply in the cart are not seen."
+msgstr ""
+
+#: dominio/Testi.php:115
+msgid "Not seen: a shipping method of this zone is not read in this version."
+msgstr ""
+
+#: dominio/Testi.php:103
+msgid "Not seen: another plugin can change coupons, and its rules could not be read."
+msgstr ""
+
+#: dominio/Testi.php:93
+msgid "Not seen: another plugin can change prices by role, and the price of the chosen role cannot be read without logging in as that role."
+msgstr ""
+
+#: dominio/Testi.php:108
+msgid "Not seen: another plugin works on the cart while WooCommerce computes it (fees or prices), and the test does not run it."
+msgstr ""
+
+#: dominio/Testi.php:117
+msgid "Not seen: choose the shipping rate of the test, there is more than one."
+msgstr ""
+
+#: dominio/Testi.php:107
+msgid "Not seen: the amount of this coupon could not be read."
+msgstr ""
+
+#: dominio/Testi.php:125
+msgid "Not seen: the checkout page has neither the checkout block nor the checkout shortcode."
+msgstr ""
+
+#: dominio/Testi.php:106
+msgid "Not seen: the coupon cannot be computed while a line of the test is not read."
+msgstr ""
+
+#: dominio/Testi.php:88
+msgid "Not seen: the price of this product or variation could not be read."
+msgstr ""
+
+#: dominio/Testi.php:130
+msgid "Not seen: the read-only check did not run."
+msgstr ""
+
+#: dominio/Testi.php:122
+msgid "Not seen: the taxes of this test could not be computed."
+msgstr ""
+
+#: dominio/Testi.php:137
+msgid "Not seen: the test total cannot be compared with the expected amount."
+msgstr ""
+
+#: dominio/Testi.php:135
+msgid "Not seen: the total cannot be computed while a step is not read."
+msgstr ""
+
+#: dominio/Testi.php:126
+msgid "Not seen: this checkout mode has yet to be tested with this version of WooCommerce."
+msgstr ""
+
+#: dominio/Testi.php:105
+msgid "Not seen: this coupon has conditions (categories, emails or limits per customer) that this version does not read."
+msgstr ""
+
+#: dominio/Testi.php:104
+msgid "Not seen: this kind of coupon comes from another plugin and is not read in this version."
+msgstr ""
+
+#: admin/Pagina.php:127
+msgid "Overall: %s"
+msgstr ""
+
+#: dominio/Testi.php:33
+msgid "Packages"
+msgstr ""
+
+#: admin/Pagina.php:105
+msgid "Postcode (if your shipping zones use it)"
+msgstr ""
+
+#: admin/Pagina.php:83
+msgid "Product ID"
+msgstr ""
+
+#: dominio/Testi.php:27
+msgid "Product price"
+msgstr ""
+
+#: admin/Pagina.php:83
+msgid "Products"
+msgstr ""
+
+#: admin/Pagina.php:84
+msgid "Quantity"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read the checkpoints of a cart test"
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the last cart test"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/Testi.php:56
+msgid "Read the steps marked Not seen or Needs review, then run the test again."
+msgstr ""
+
+#: dominio/Testi.php:39
+msgid "Read-only check"
+msgstr ""
+
+#: kat3x-cart-check.php:75
+msgid "Read-only test of a cart, explained step by step for the administrator."
+msgstr ""
+
+#: admin/Pagina.php:125 admin/Pagina.php:130
+msgid "Result"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Returns the ordered checkpoints of the last kept cart test, each linking the value before and after a step to its receipt, optionally for one check; says when the kept test was replaced. Changes nothing."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Returns the steps of the last cart test the administrator kept: each step with its result, its value in minor units, its reason when something was not read, and its source. Computes nothing new and changes nothing."
+msgstr ""
+
+#: admin/Pagina.php:93 dominio/Testi.php:28
+msgid "Role of the test"
+msgstr ""
+
+#: admin/Pagina.php:110
+msgid "Run the test"
+msgstr ""
+
+#: dominio/Testi.php:59
+msgid "Run the test again on a copy of the site and check the step that tried to write."
+msgstr ""
+
+#: admin/Pagina.php:112
+msgid "Run the test and keep its summary"
+msgstr ""
+
+#: dominio/Testi.php:35
+msgid "Shipping destination"
+msgstr ""
+
+#: dominio/Testi.php:34
+msgid "Shipping rate"
+msgstr ""
+
+#: admin/Pagina.php:107
+msgid "Shipping rate to use, for example flat_rate:3 (only if there is more than one)"
+msgstr ""
+
+#: admin/Pagina.php:117
+msgid "Some fields are not valid: check the product IDs, the quantities (1 to 100) and the expected total."
+msgstr ""
+
+#: admin/Pagina.php:131
+msgid "Source"
+msgstr ""
+
+#: admin/Pagina.php:104
+msgid "State or province code (if the country needs it)"
+msgstr ""
+
+#: admin/Pagina.php:130
+msgid "Step"
+msgstr ""
+
+#: dominio/Testi.php:32
+msgid "Taxes"
+msgstr ""
+
+#: dominio/Testi.php:121
+msgid "Taxes are turned off in the WooCommerce settings."
+msgstr ""
+
+#: dominio/Testi.php:147
+msgid "The WooCommerce cart computes %s for this test, but the plugin could not read every step that makes it."
+msgstr ""
+
+#: dominio/Testi.php:151
+msgid "The WooCommerce cart differs from the steps of the plugin by %s. Not seen: which rule did it."
+msgstr ""
+
+#: dominio/Testi.php:145
+msgid "The calculation includes a fee of %s added by another plugin. Not seen: which rule adds it."
+msgstr ""
+
+#: dominio/Testi.php:101
+msgid "The cart is above the maximum spend of this coupon, so it takes nothing off."
+msgstr ""
+
+#: dominio/Testi.php:100
+msgid "The cart is below the minimum spend of this coupon, so it takes nothing off."
+msgstr ""
+
+#: dominio/Testi.php:96
+msgid "The coupon takes %s off the test total."
+msgstr ""
+
+#: dominio/Testi.php:120
+msgid "The destination of the test has what is needed to look up rates."
+msgstr ""
+
+#: admin/Pagina.php:115
+msgid "The form has expired. Run the test again."
+msgstr ""
+
+#: dominio/Testi.php:85
+msgid "The price of the selected variation is %s per unit."
+msgstr ""
+
+#: dominio/Testi.php:83
+msgid "The product price is %s per unit."
+msgstr ""
+
+#: dominio/Testi.php:149
+msgid "The same cart computed by WooCommerce in memory also comes to %s."
+msgstr ""
+
+#: dominio/Testi.php:116
+msgid "The search finished and found no rate for this destination."
+msgstr ""
+
+#: dominio/Testi.php:119
+msgid "The selected rate for this package is %s."
+msgstr ""
+
+#: admin/Pagina.php:113
+msgid "The summary keeps only the steps and their results, without coupon code, postcode or city. It replaces the previous one."
+msgstr ""
+
+#: admin/Pagina.php:128
+msgid "The summary of this test is kept."
+msgstr ""
+
+#: admin/Pagina.php:129
+msgid "The summary of this test is too large to keep."
+msgstr ""
+
+#: dominio/Testi.php:111
+msgid "The test found %d package."
+msgid_plural "The test found %d packages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/Pagina.php:118
+msgid "The test stopped while reading the shop. Nothing was changed."
+msgstr ""
+
+#: dominio/Testi.php:140
+msgid "The test total differs from the expected amount by %s."
+msgstr ""
+
+#: dominio/Testi.php:138
+msgid "The test total matches the expected amount."
+msgstr ""
+
+#: dominio/Testi.php:91
+msgid "The test uses your own role, so the prices read are the prices of this role."
+msgstr ""
+
+#: dominio/Testi.php:134
+msgid "The total for this test is %s."
+msgstr ""
+
+#: dominio/Testi.php:97
+msgid "This coupon does not exist in the shop."
+msgstr ""
+
+#: dominio/Testi.php:98
+msgid "This coupon has expired, so it takes nothing off."
+msgstr ""
+
+#: dominio/Testi.php:99
+msgid "This coupon has reached its usage limit, so it takes nothing off."
+msgstr ""
+
+#: dominio/Testi.php:159
+msgid "This is the calculation made with the rules the plugin could read. It is not the price the checkout will charge."
+msgstr ""
+
+#: dominio/Prodotto.php:45 dominio/Prodotto.php:51
+msgid "This reading accepts only the fields of its schema."
+msgstr ""
+
+#: dominio/Testi.php:112
+msgid "This test cart does not need shipping."
+msgstr ""
+
+#: dominio/Testi.php:94
+msgid "This test has no coupon."
+msgstr ""
+
+#: dominio/Testi.php:131
+msgid "This test stopped after an attempted change was detected. The change was blocked."
+msgstr ""
+
+#: dominio/Testi.php:36
+msgid "Total"
+msgstr ""
+
+#: dominio/Testi.php:58
+msgid "Use a tested setup, or ask for a check of this one."
+msgstr ""
+
+#: admin/Pagina.php:84
+msgid "Variation ID (for a variable product)"
+msgstr ""
+
+#: admin/Pagina.php:131
+msgid "What the plugin found"
+msgstr ""
+
+#: admin/Pagina.php:131
+msgid "What you can do"
+msgstr ""
+
+#: dominio/Prodotto.php:43
+msgid "You do not have permission to read this report."
+msgstr ""
+
+#: admin/Pagina.php:116
+msgid "You do not have permission to run this test."
+msgstr ""
+
+#: dominio/Testi.php:128
+msgid "Your shop uses the %s checkout. This calculation was compared with WooCommerce on synthetic carts for this version."
+msgstr ""
+
+#: dominio/Testi.php:129
+msgid "block"
+msgstr ""
+
+#: dominio/Testi.php:129
+msgid "classic"
+msgstr ""
+

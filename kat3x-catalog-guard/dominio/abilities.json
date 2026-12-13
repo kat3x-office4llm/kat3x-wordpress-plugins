@@ -1,0 +1,81 @@
+{
+ "schema": "kat3x.abilities/0.1",
+ "product": "kat3x-catalog-guard",
+ "abilities": [
+  {
+   "name": "kat3x-catalog-guard/stato",
+   "title": "Catalog Guard status",
+   "description": "Read the release, installation key identifier and contract identifiers.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "release": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+     },
+     "key_id": {
+      "type": "string",
+      "pattern": "^ed25519:[0-9a-f]{64}$"
+     },
+     "receipt_contract": {
+      "type": "string",
+      "pattern": "^catalog-guard\\.receipt/[0-9]+\\.[0-9]+$"
+     },
+     "export_schema": {
+      "type": "string",
+      "pattern": "^catalog-guard\\.export/[0-9]+\\.[0-9]+$"
+     },
+     "code": {
+      "type": "string",
+      "enum": [
+       "ability_invalid_input",
+       "node_sodium_missing"
+      ]
+     },
+     "message": {
+      "type": "string"
+     },
+     "data": {
+      "type": [
+       "object",
+       "array",
+       "string",
+       "integer",
+       "number",
+       "boolean",
+       "null"
+      ]
+     }
+    },
+    "anyOf": [
+     {
+      "type": "object",
+      "required": [
+       "release",
+       "key_id",
+       "receipt_contract",
+       "export_schema"
+      ]
+     },
+     {
+      "type": "object",
+      "required": [
+       "code",
+       "message"
+      ]
+     }
+    ]
+   },
+   "errors": [
+    "ability_invalid_input",
+    "node_sodium_missing"
+   ],
+   "bench_cases": []
+  }
+ ]
+}

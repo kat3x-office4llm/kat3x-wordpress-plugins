@@ -1,0 +1,689 @@
+{
+ "schema": "kat3x.abilities/0.1",
+ "product": "kat3x-requests-board",
+ "abilities": [
+  {
+   "name": "kat3x-requests-board/requests-search",
+   "title": "Search published requests",
+   "description": "Lists the plugin requests of the store that a moderator has published, newest first, with title, public state, registration date and verified votes. Optional text and state filters and paging. Requests waiting for moderation or hidden never appear.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "testo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+     },
+     "stato": {
+      "type": "string",
+      "enum": [
+       "registrata",
+       "valutata",
+       "m0",
+       "in_costruzione",
+       "qualificata",
+       "nello_store",
+       "non_accolta",
+       "unita_a",
+       "ritirata"
+      ]
+     },
+     "pagina": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "per_pagina": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "richieste",
+     "totale",
+     "pagina",
+     "copertura"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "INPUT_INVALID"
+      ]
+     },
+     "richieste": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "titolo",
+        "stato_pubblico",
+        "data_registrazione",
+        "voti_verificati"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Z0-9][A-Z0-9-]{2,63}$"
+        },
+        "titolo": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "stato_pubblico": {
+         "type": "string",
+         "enum": [
+          "registrata",
+          "valutata",
+          "m0",
+          "in_costruzione",
+          "qualificata",
+          "nello_store",
+          "non_accolta",
+          "unita_a",
+          "ritirata"
+         ]
+        },
+        "data_registrazione": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "voti_verificati": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "totale": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "pagina": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "copertura": {
+      "type": "string",
+      "enum": [
+       "registro_letto",
+       "registro_vuoto",
+       "non_letto"
+      ]
+     }
+    }
+   },
+   "errors": [
+    "input_invalid"
+   ],
+   "bench_cases": [
+    "S12-C01",
+    "S12-C03",
+    "S12-C14",
+    "RB-01",
+    "RB-02"
+   ]
+  },
+  {
+   "name": "kat3x-requests-board/requests-get",
+   "title": "Read one published request",
+   "description": "Returns the page of one published request: moderated summary, public state with its dated history, the alias of who proposed it when consented, and the existing receipts it cites. A request that is unpublished, hidden or unknown gets the same not found answer.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,63}$"
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "richiesta"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "INPUT_INVALID",
+       "NOT_FOUND"
+      ]
+     },
+     "richiesta": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "titolo",
+       "stato_pubblico",
+       "data_registrazione",
+       "voti_verificati",
+       "riassunto",
+       "storia",
+       "ideato_da",
+       "ricevute",
+       "stato_e_un_impegno"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9][A-Z0-9-]{2,63}$"
+       },
+       "titolo": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       },
+       "stato_pubblico": {
+        "type": "string",
+        "enum": [
+         "registrata",
+         "valutata",
+         "m0",
+         "in_costruzione",
+         "qualificata",
+         "nello_store",
+         "non_accolta",
+         "unita_a",
+         "ritirata"
+        ]
+       },
+       "data_registrazione": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+       },
+       "voti_verificati": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "riassunto": {
+        "type": "string",
+        "maxLength": 2000
+       },
+       "storia": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "stato",
+          "data"
+         ],
+         "properties": {
+          "stato": {
+           "type": "string",
+           "enum": [
+            "registrata",
+            "valutata",
+            "m0",
+            "in_costruzione",
+            "qualificata",
+            "nello_store",
+            "non_accolta",
+            "unita_a",
+            "ritirata"
+           ]
+          },
+          "data": {
+           "type": "string",
+           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+         }
+        }
+       },
+       "ideato_da": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 60
+       },
+       "ricevute": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "riferimento",
+          "sha256"
+         ],
+         "properties": {
+          "riferimento": {
+           "type": "string",
+           "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,99}$"
+          },
+          "sha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$"
+          }
+         }
+        }
+       },
+       "stato_e_un_impegno": {
+        "type": "boolean",
+        "enum": [
+         false
+        ]
+       }
+      }
+     }
+    }
+   },
+   "errors": [
+    "input_invalid",
+    "not_found"
+   ],
+   "bench_cases": [
+    "S12-C02",
+    "S12-C04",
+    "S12-C27",
+    "S12-C38",
+    "RB-03"
+   ]
+  },
+  {
+   "name": "kat3x-requests-board/requests-match",
+   "title": "Compare a need with the catalogue",
+   "description": "For a need described in words, returns the store products that seem to cover it and the open published requests that look the same, with a suggestion to use a product or to support an existing request. When the catalogue picture is missing the comparison is marked as not verifiable.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "bisogno"
+    ],
+    "properties": {
+     "bisogno": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "candidati_catalogo",
+     "richieste_simili",
+     "suggerimento",
+     "confronto_catalogo"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "INPUT_INVALID"
+      ]
+     },
+     "candidati_catalogo": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "product_ref",
+        "titolo"
+       ],
+       "properties": {
+        "product_ref": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,99}$"
+        },
+        "titolo": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        }
+       }
+      }
+     },
+     "richieste_simili": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "titolo",
+        "stato_pubblico"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Z0-9][A-Z0-9-]{2,63}$"
+        },
+        "titolo": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "stato_pubblico": {
+         "type": "string",
+         "enum": [
+          "registrata",
+          "valutata",
+          "m0",
+          "in_costruzione",
+          "qualificata",
+          "nello_store",
+          "non_accolta",
+          "unita_a",
+          "ritirata"
+         ]
+        }
+       }
+      }
+     },
+     "suggerimento": {
+      "type": "string",
+      "enum": [
+       "NESSUNO",
+       "USA_PRODOTTO",
+       "VOTA_O_UNISCI"
+      ]
+     },
+     "confronto_catalogo": {
+      "type": "string",
+      "enum": [
+       "VERIFICATO",
+       "NON_VERIFICABILE"
+      ]
+     }
+    }
+   },
+   "errors": [
+    "input_invalid"
+   ],
+   "bench_cases": [
+    "S12-C11",
+    "S12-C12",
+    "S12-C13",
+    "RB-04"
+   ]
+  },
+  {
+   "name": "kat3x-requests-board/requests-own",
+   "title": "List my own requests",
+   "description": "Returns the requests registered by the logged-in account that calls, also those still waiting for moderation, with public state, moderation, the consented alias and the state of the free preview right given by the licence part of the store. Never a request of another account.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "registrata",
+       "valutata",
+       "m0",
+       "in_costruzione",
+       "qualificata",
+       "nello_store",
+       "non_accolta",
+       "unita_a",
+       "ritirata"
+      ]
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "richieste"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "INPUT_INVALID"
+      ]
+     },
+     "richieste": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "titolo",
+        "stato_pubblico",
+        "moderazione",
+        "data_registrazione",
+        "ideato_da",
+        "diritto_anteprima"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Z0-9][A-Z0-9-]{2,63}$"
+        },
+        "titolo": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120
+        },
+        "stato_pubblico": {
+         "type": "string",
+         "enum": [
+          "registrata",
+          "valutata",
+          "m0",
+          "in_costruzione",
+          "qualificata",
+          "nello_store",
+          "non_accolta",
+          "unita_a",
+          "ritirata"
+         ]
+        },
+        "moderazione": {
+         "type": "string",
+         "enum": [
+          "pubblicata",
+          "in_attesa",
+          "nascosta"
+         ]
+        },
+        "data_registrazione": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "ideato_da": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "maxLength": 60
+        },
+        "diritto_anteprima": {
+         "type": "string",
+         "enum": [
+          "non_richiesto",
+          "richiesto",
+          "concesso",
+          "revocato",
+          "scaduto",
+          "non_verificabile"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "errors": [
+    "input_invalid"
+   ],
+   "bench_cases": [
+    "S12-C21",
+    "RB-05"
+   ]
+  },
+  {
+   "name": "kat3x-requests-board/requests-submit",
+   "title": "Send a new request (off)",
+   "description": "Would register a new plugin request of a customer with consent, without any purchase. Turned off in this release and open only to administrators until the skeleton supports writes by customers; it always answers that it is not enabled and never stores, publishes or sends anything.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "titolo": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+     },
+     "bisogno": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 4000
+     },
+     "requisiti": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     },
+     "consenso_attribuzione": {
+      "type": "boolean"
+     },
+     "conferma_non_coperta": {
+      "type": "boolean"
+     },
+     "chiave_idempotenza": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,64}$"
+     },
+     "riferimento_progetto_s11": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,99}$"
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "attende"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "NOT_ENABLED",
+       "INPUT_INVALID"
+      ]
+     },
+     "attende": {
+      "type": "string",
+      "enum": [
+       "skeleton-0.3.1"
+      ]
+     }
+    }
+   },
+   "errors": [
+    "not_enabled",
+    "input_invalid"
+   ],
+   "bench_cases": [
+    "S12-C09",
+    "S12-C28",
+    "RB-06"
+   ]
+  },
+  {
+   "name": "kat3x-requests-board/answer-prepare",
+   "title": "Prepare a forum answer (off)",
+   "description": "Would prepare, for a store manager only, a draft answer to a public forum question pointing to an existing product or to an open request. Turned off in this release because it needs knowledge this site never connects to; it always answers that it is not enabled and stores no draft.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "domanda": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 2000
+     },
+     "lingua": {
+      "type": "string",
+      "enum": [
+       "it",
+       "en",
+       "de",
+       "fr",
+       "es"
+      ]
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stato",
+     "attende"
+    ],
+    "properties": {
+     "stato": {
+      "type": "string",
+      "enum": [
+       "NOT_ENABLED",
+       "INPUT_INVALID"
+      ]
+     },
+     "attende": {
+      "type": "string",
+      "enum": [
+       "remote-transport"
+      ]
+     }
+    }
+   },
+   "errors": [
+    "not_enabled",
+    "input_invalid"
+   ],
+   "bench_cases": [
+    "S12-C14",
+    "RB-07"
+   ]
+  }
+ ]
+}

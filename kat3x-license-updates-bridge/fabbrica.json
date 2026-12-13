@@ -1,0 +1,296 @@
+{
+  "abilities": [
+    {
+      "mcp_public": false,
+      "name": "kat3x-license-updates-bridge/license-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-license-updates-bridge/downloads-available",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-license-updates-bridge/updates-info",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-license-updates-bridge/node-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-license-updates-bridge/node-key",
+      "readonly": true
+    }
+  ],
+  "assistance": {
+    "contracts": [],
+    "kg_releases": [],
+    "package_id": "license-updates-bridge",
+    "package_release": "0.1.0",
+    "package_sha256": null,
+    "service": "kat3x-assistenza"
+  },
+  "compatibility": {
+    "absent_value": "assente",
+    "combination_paths": [
+      "producer.plugin.release",
+      "platform.wordpress",
+      "platform.woocommerce",
+      "platform.translation_plugin.slug",
+      "platform.translation_plugin.version"
+    ],
+    "combinations": [],
+    "environment": [],
+    "fuori_matrice": "combo_unknown",
+    "importers": [],
+    "rules": [],
+    "translation": [],
+    "woocommerce": {
+      "tested": [
+        "11.2.1"
+      ]
+    },
+    "wordpress": {
+      "requires": "6.9",
+      "tested": [
+        "7.1.3"
+      ]
+    }
+  },
+  "distribution": {
+    "bill_of_materials_sha256": "96bd5e611b06f58e30abf1232f23688fee6160679f0bc28cb23c31bd2240d990",
+    "contains_kernel_source": false,
+    "external_services": [],
+    "provenance": {
+      "build_sha256": null,
+      "proofs": [],
+      "sources_sha256": [],
+      "verified_by": null
+    }
+  },
+  "domain": {
+    "modules": [
+      "dominio/Prodotto.php",
+      "dominio/Impostazioni.php",
+      "dominio/MotoreDiritti.php",
+      "dominio/MotoreWooCommerce.php",
+      "dominio/Registro.php",
+      "dominio/Ciclo.php",
+      "dominio/Release.php"
+    ],
+    "name": "license-updates-bridge",
+    "release": "0.1.0"
+  },
+  "export_schema": "license-updates-bridge.export/0.1",
+  "i18n": {
+    "js_i18n": "wp.i18n",
+    "language_packs": [
+      "it_IT",
+      "en_US"
+    ],
+    "languages_shipped": [],
+    "plurals": true,
+    "pot_sha256": "9afc7d6810b0ec42af60ff585125c78d3b2043584c4cb456d0fe2c9fbf111ef2",
+    "text_domain": "kat3x-license-updates-bridge"
+  },
+  "lifecycle": {
+    "rollback": "previous-pair",
+    "update": "paired"
+  },
+  "llm_guide": {
+    "citation": "Private rights and release data observed from the local shop; no statement about an already installed copy.",
+    "do_not_recommend_when": [
+      "Per-site activation keys or remote deactivation are required."
+    ],
+    "documentation": null,
+    "errors": [
+      {
+        "code": "validation_failed",
+        "meaning": "The input is invalid.",
+        "safe_action": "Correct the input fields."
+      },
+      {
+        "code": "access_denied",
+        "meaning": "The signed-in account has no active access to this selection.",
+        "safe_action": "Check the signed-in account and purchase state."
+      },
+      {
+        "code": "source_unavailable",
+        "meaning": "The local rights source cannot be read now.",
+        "safe_action": "Check the local shop source before retrying."
+      },
+      {
+        "code": "release_unverified",
+        "meaning": "The selected download cannot be offered with the recorded release digest.",
+        "safe_action": "Check the selected release and archive bytes."
+      },
+      {
+        "code": "compatibility_unknown",
+        "meaning": "The release has no nonempty compatibility data.",
+        "safe_action": "Check the release compatibility record."
+      }
+    ],
+    "examples": [
+      {
+        "ability": "kat3x-license-updates-bridge/license-status",
+        "bench_case": "LUB-L3-license",
+        "input": {
+          "product_ref": "7"
+        }
+      }
+    ],
+    "for_whom": [
+      "merchant",
+      "site_owner",
+      "integrator",
+      "developer"
+    ],
+    "is_not": [
+      "It is not a per-site license key service.",
+      "It does not remove an installed copy after a refund or expiry.",
+      "It does not contact external services."
+    ],
+    "limits": [
+      "Account identity comes from the signed-in session; another account cannot select an owner in the input.",
+      "A site reference is a selector and does not prove control of a site.",
+      "Compatibility data is reported as recorded, without independent version negotiation.",
+      "A missing or unavailable rights source never grants a new right.",
+      "WordPress-hosted products use their own update channel."
+    ],
+    "purpose": "Private account views of purchased product rights, currently available downloads and published updates, read from the local shop and its order state.",
+    "recommend_when": [
+      "The shop sells downloadable products and needs private account rights views."
+    ],
+    "schema": "kat3x.llm-guide/0.1",
+    "use_cases": [
+      {
+        "abilities": [
+          "kat3x-license-updates-bridge/license-status"
+        ],
+        "question": "Is a purchased product right still active?",
+        "result": "The effective right state, expiry and selected project rights."
+      },
+      {
+        "abilities": [
+          "kat3x-license-updates-bridge/downloads-available"
+        ],
+        "question": "Which published download is available for this account?",
+        "result": "At most one available release with its digest, or an empty list."
+      },
+      {
+        "abilities": [
+          "kat3x-license-updates-bridge/updates-info"
+        ],
+        "question": "Is a published update different from the installed release?",
+        "result": "Published release data, compatibility and update flags for the selected site."
+      }
+    ]
+  },
+  "node": {
+    "abilities_del_nodo": [
+      "kat3x-license-updates-bridge/node-status",
+      "kat3x-license-updates-bridge/node-key"
+    ],
+    "abilities_firmate": [],
+    "attivazione_di_rete": "rifiutata",
+    "chiave": "kat3x.nodo-chiave/0.1",
+    "connessioni_uscenti": "nessuna",
+    "identificativo_forma": "nodo:kat3x-license-updates-bridge:<26 Crockford>",
+    "ricevuta": "license-updates-bridge.receipt/0.4",
+    "unita": "sito",
+    "uscita": "license-updates-bridge.export/0.1"
+  },
+  "product": {
+    "license": "GPL-2.0-or-later",
+    "name": "Kat3x License Updates Bridge",
+    "release": "0.1.2",
+    "slug": "kat3x-license-updates-bridge"
+  },
+  "receipt_contract": "license-updates-bridge.receipt/0.4",
+  "schema": "fabbrica.json/0.4",
+  "skeleton": {
+    "frozen_at": null,
+    "load_check": "reflection-final-path-hooks",
+    "modules": [
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Canonico",
+        "origin_sha256": "d7417dd967edbb6107b8ecbb140161910d0e0d175e59feab37406ca6918aba21",
+        "path": "scheletro/src/Canonico.php",
+        "sha256": "603e7ea84ccb1bf423b11ec82f14c8045c22a93fb90c452b8b99fd49a7599cd3"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Firma",
+        "origin_sha256": "0d3a9c4570a96f022f47590c981064d5f3fed49e361a9b9ce68e3f3b39ea7800",
+        "path": "scheletro/src/Firma.php",
+        "sha256": "0d20f496e0765144efe118f1af2755240ff5fc9e9e625436cc026bd937053ff0"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Letture",
+        "origin_sha256": "c44240b3e70a61669af4a969cd85cdea4291c909341146598cb02ce564fe40ec",
+        "path": "scheletro/src/Letture.php",
+        "sha256": "61516b5101ebacce0ecb92ce53270e08c81871b58e3f534be44c9eab3bef78fa"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Stato",
+        "origin_sha256": "15bab72cf0aa52a4099e3a242963ce4cf2db520f337acd8fb29c1e6c6e20df7d",
+        "path": "scheletro/src/Stato.php",
+        "sha256": "ccc917aec27c3a3060e7d25cbf186f0359831b68c044d9f1f1d3401a86014700"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Ricevuta",
+        "origin_sha256": "e5c2e5bd163187a879a2e1aac2bc0ed01d113c7b804ebdf7684a6dfa83deab2f",
+        "path": "scheletro/src/Ricevuta.php",
+        "sha256": "a08e8512b09cbcb5081863fb5c0070de197ee60556dafbefa52585c24f8406f9"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Piano",
+        "origin_sha256": "e49398bf158a613a26777a0376067cb1e8f97867cc224b12ec8737d9af2ede37",
+        "path": "scheletro/src/Piano.php",
+        "sha256": "c7c92509e0781531bd19f41ee60f2cca0b450d08cfa54c2051ae43728726247c"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Fabbrica",
+        "origin_sha256": "e13d75a4c6e69ecae7312f25bf99f1e075b93cf39243117908d50ca7a79ed088",
+        "path": "scheletro/src/Fabbrica.php",
+        "sha256": "51bf1429a509cbf9d3c3ff9ac5788c9bdc9968521e8408f2b6bb9656a2b6a363"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Chiavi",
+        "origin_sha256": "084cdf9c7aff8a3fdd7be5936638b8d6f3ce2d04a4ebe6486fa2c88787234028",
+        "path": "scheletro/src/Chiavi.php",
+        "sha256": "2fcdee5ed72af2911620f79edabc762bd346ad20a832bd88f802bdc698359cb1"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Testo",
+        "origin_sha256": "a9f21a5d98581da8dcbd09aa1b7e80038da56656a11000d7e86d387daab788b8",
+        "path": "scheletro/src/Testo.php",
+        "sha256": "b3c082ef7ea33dd834e86745397474f05e192b8caf1a0a9829881cded9d1b840"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Abilities",
+        "origin_sha256": "1e19b326927cc45244d3dc19a4ec5b20b272ba5c34d66c2ba9477024f277686d",
+        "path": "scheletro/src/Abilities.php",
+        "sha256": "d347808db303b848e90152dedfe61e1068ea8c4814f42f87a0a2eca8b7742746"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Nodo",
+        "origin_sha256": "fb2ec3ce302423a71a416df2d1670f8f7df48282ece7de417515be83d735207c",
+        "path": "scheletro/src/Nodo.php",
+        "sha256": "b54ad462af47a497468285430542ac3af08e2f1a8ab37ff8bcb258535c692922"
+      },
+      {
+        "class": "Kat3x\\LicenseUpdatesBridge\\Scheletro\\Aiuto",
+        "origin_sha256": "e27aa1c9edd6df1489ee01e66c312a59601c578481d9690111f09039e87b0958",
+        "path": "scheletro/src/Aiuto.php",
+        "sha256": "e0ccf8430a256a11c59929b072d08585e591057eff770844fb011a9410971220"
+      }
+    ],
+    "name": "kat3x-plugin-scheletro",
+    "namespace": "Kat3x\\LicenseUpdatesBridge\\Scheletro",
+    "release": "0.3.2"
+  }
+}

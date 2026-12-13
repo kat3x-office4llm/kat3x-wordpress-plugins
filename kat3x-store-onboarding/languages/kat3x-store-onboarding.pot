@@ -1,0 +1,149 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-store-onboarding 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/Istruzioni.php:61
+msgid "Add a second connection in your chat app for your own site. Use a credential that is different from the store one."
+msgstr ""
+
+#: dominio/PrimoCompito.php:47
+msgid "Ask the Guard for a signed receipt of one catalog check. The Guard only reads the catalog; it changes nothing."
+msgstr ""
+
+#: dominio/Istruzioni.php:63
+msgid "Ask the chat to read node-status on your own site and check the release it shows."
+msgstr ""
+
+#: dominio/Istruzioni.php:50
+msgid "Ask the chat to run the store connection check and read the session class and the visible capabilities."
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Builds the guided plan of the first Guard task from the kit sources, or checks a signed receipt that the customer brings with consent: signature integrity and release only. Nothing is installed, stored or changed."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Check the store session"
+msgstr ""
+
+#: kat3x-store-onboarding.php:86
+msgid "Connection steps, store session check and first task check."
+msgstr ""
+
+#: dominio/Istruzioni.php:59
+msgid "Create an application password for a dedicated user in the WordPress profile page of your site. Enter it only in the settings of your chat app, never in the chat."
+msgstr ""
+
+#: dominio/Istruzioni.php:48
+msgid "For the first task, sign in on the store sign-in page that your chat app opens for you, outside the chat."
+msgstr ""
+
+#: dominio/PrimoCompito.php:49
+msgid "If you agree, bring the receipt to the store and ask for its check. The store checks the signature and the release, nothing more."
+msgstr ""
+
+#: dominio/Istruzioni.php:44
+msgid "In the settings of your chat app, add a new connection and enter the store connection address shown on the store help page."
+msgstr ""
+
+#: admin/Pagina.php:25
+msgid "Known chat apps: %d."
+msgid_plural "Known chat apps: %d."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: admin/Pagina.php:28
+msgid "Nothing is installed on the customer site, no password or key is asked for, and no receipt is kept."
+msgstr ""
+
+#: dominio/Istruzioni.php:57
+msgid "On your own WordPress site, install and activate the Guard plugin, release 0.4.1."
+msgstr ""
+
+#: dominio/PrimoCompito.php:43
+msgid "On your own site, read the node status of the Guard: it shows the release and whether the node is ready."
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Plan and check the first task"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the connection steps"
+msgstr ""
+
+#: dominio/PrimoCompito.php:45
+msgid "Read the public key of your node. It is public: it is not a password and it never goes into the chat as a secret."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Reports what the store server observes for the caller's own session: session class, registry revision and visible capabilities. The customer's own site is never observed from the store. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:26
+msgid "Static onboarding guide: connected."
+msgstr ""
+
+#: admin/Pagina.php:26
+msgid "Static onboarding guide: not connected."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Store session details: connected."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Store session details: not connected. The session check answers that it is not available."
+msgstr ""
+
+#: dominio/Istruzioni.php:46
+msgid "The public part of the store needs no password or key. Never type a password, a key or a code into the chat."
+msgstr ""
+
+#: kat3x-store-onboarding.php:93
+msgid "The request was refused: a field is missing, unknown or malformed."
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "This plugin gives new customers the connection steps, a check of their own store session and a guided first task with the Guard, with a check of the receipt they bring."
+msgstr ""
+
+#: dominio/Istruzioni.php:65
+msgid "To revoke access, delete the application password in your WordPress profile, then check that node-status is refused."
+msgstr ""
+
+#: dominio/Istruzioni.php:52
+msgid "To stop, remove the store connection in your chat app and sign out of the store."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Versioned, neutral steps to connect a chat app to the store or to the customer's own WordPress site, in five languages, with the test state of each known chat app. Asks for no password or key. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:16
+msgid "You are not allowed to see this page."
+msgstr ""
+

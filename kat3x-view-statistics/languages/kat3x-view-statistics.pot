@@ -1,0 +1,87 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-view-statistics 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/abilities.generato.php:8
+msgid "Aggregated counts for one UTC window from the statistics snapshot the store provides: visits, guide reads, product views, downloads, first tasks, checkouts, paid orders, refunds and renewals, each with its measurement state and coverage. Read only, no personal data."
+msgstr ""
+
+#: admin/Pagina.php:50
+msgid "Aggregated counts of the store for one window: no person, no address, no order number is shown."
+msgstr ""
+
+#: kat3x-view-statistics.php:81
+msgid "Aggregated store statistics, read only."
+msgstr ""
+
+#: admin/Pagina.php:59
+msgid "Citation and assimilation measures:"
+msgstr ""
+
+#: admin/Pagina.php:57
+msgid "Coverage:"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read the guide path"
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Read the product path"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the store statistics"
+msgstr ""
+
+#: admin/Pagina.php:55
+msgid "Snapshot digest:"
+msgstr ""
+
+#: admin/Pagina.php:51
+msgid "State:"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Steps from a guide read to a product view and a download, per guide and language, taken from the same statistics snapshot and digest as the store totals. Read only, no personal data."
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Steps from a product view to checkout, paid order, refund and renewal, per product and release, as counts without amounts, from the same statistics snapshot and digest. Read only, no personal data."
+msgstr ""
+
+#: kat3x-view-statistics.php:89
+msgid "The request was refused: a field is missing, unknown or malformed."
+msgstr ""
+
+#: admin/Pagina.php:53
+msgid "Window (UTC):"
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "You are not allowed to see this page."
+msgstr ""
+

@@ -1,0 +1,164 @@
+{
+  "esclusi": [
+    "DISTINTA.json",
+    "fabbrica.json"
+  ],
+  "files": [
+    {
+      "bytes": 2064,
+      "path": "admin/Pagina.php",
+      "sha256": "c7a039e4612910675b8a5dec99ffa3da8ab78cb811e4dc66e531c9d496b7c667"
+    },
+    {
+      "bytes": 1677,
+      "path": "docs/de.md",
+      "sha256": "c6103becac6a0cce5f906578bf9cda82a5a3e18eafaebccef8afa450131c6ad2"
+    },
+    {
+      "bytes": 1549,
+      "path": "docs/en.md",
+      "sha256": "94f8e704e7203aafeb9f4525eef94990283be6ee60b8fac9c02f1997473d27d5"
+    },
+    {
+      "bytes": 1530,
+      "path": "docs/es.md",
+      "sha256": "bf96ac41175d219f9c03e481c912e7aac05a4449c3145f9e5dc361358eade8a6"
+    },
+    {
+      "bytes": 1666,
+      "path": "docs/fr.md",
+      "sha256": "8d9ac2db5b5aaf9549e3505eef118fa6ec3510cf2aab52bac874d8441d9b9b97"
+    },
+    {
+      "bytes": 1561,
+      "path": "docs/it.md",
+      "sha256": "87b0f7789f724b0c9512716b40d6e86469702237d39a17c28eeadd44d517ae46"
+    },
+    {
+      "bytes": 2488,
+      "path": "docs/reference.md",
+      "sha256": "88a31faaecd64a3bc963476fa4f875eddf4d4ab164ddb6231d998f65890a5d53"
+    },
+    {
+      "bytes": 955,
+      "path": "dominio/Collegamento.php",
+      "sha256": "6ad0fccc17aad235e41d72dda07a3df384ac273f1870681dc335738208ecbd6e"
+    },
+    {
+      "bytes": 5470,
+      "path": "dominio/Fonti.php",
+      "sha256": "5a4ce748556076a6471bed9c331f8f2360f6ddff2b9e741589916e21a2bc045d"
+    },
+    {
+      "bytes": 4651,
+      "path": "dominio/Istruzioni.php",
+      "sha256": "4039be67c6fc8cd068af34290bbfdea6654c180d35d55278ca0b1715c691cf6b"
+    },
+    {
+      "bytes": 3098,
+      "path": "dominio/PrimoCompito.php",
+      "sha256": "434090655460e961016c40482b197c974a5540c544fd57a8ad8ba2d020fbe678"
+    },
+    {
+      "bytes": 5072,
+      "path": "dominio/Prodotto.php",
+      "sha256": "a71c7656ee23ebb0ba59a5241237e6c3bba0f2ae3a8edfddb6b5e788a8119974"
+    },
+    {
+      "bytes": 4276,
+      "path": "dominio/Registrazione.php",
+      "sha256": "aa32c3e6bfdb0907e3939aca59cd936055f7722b3a7be62bc4e4c03d5c46272b"
+    },
+    {
+      "bytes": 2664,
+      "path": "dominio/Verifica.php",
+      "sha256": "4e98259bdc7e324c7bf6e36d5a6ea3ae40437a147ed47dc1ce53cac346c4ab59"
+    },
+    {
+      "bytes": 9895,
+      "path": "dominio/abilities.generato.php",
+      "sha256": "8825fedbd52a262c3c526c2d9de7ae80978008d9060feb5c2fa4f02ebd8b2269"
+    },
+    {
+      "bytes": 11028,
+      "path": "dominio/abilities.json",
+      "sha256": "33056673afbb0ca36475f0963ce813e48f80ccb01e9c8d0a13c45a63930a6858"
+    },
+    {
+      "bytes": 5880,
+      "path": "kat3x-store-onboarding.php",
+      "sha256": "4cae75daff80a03c83f0667feadbf73355f1fefbf25f02cde733c229bd93e124"
+    },
+    {
+      "bytes": 5052,
+      "path": "languages/kat3x-store-onboarding.pot",
+      "sha256": "d81e2d2899b9ea1e4d2badc47e928b12cc4c03b36854310c56719b2d3b29d72a"
+    },
+    {
+      "bytes": 3449,
+      "path": "readme.txt",
+      "sha256": "c7daff549d93a45f480ef3ccf67906647a77019c2931beeb47c3ea08199acaeb"
+    },
+    {
+      "bytes": 13671,
+      "path": "scheletro/src/Abilities.php",
+      "sha256": "6e958603dba8ac658807649ca15a53a6efb49bf99cef1e4d9d50f1d4e63ce419"
+    },
+    {
+      "bytes": 1016,
+      "path": "scheletro/src/Aiuto.php",
+      "sha256": "0eaf00012318303303673fa97f02cf8aa52b638792e6cfb0e12c33cde556a125"
+    },
+    {
+      "bytes": 1626,
+      "path": "scheletro/src/Canonico.php",
+      "sha256": "059cd73c4f1a27bc25be98309dda84550798cdc35137b28d21866ddd296fe477"
+    },
+    {
+      "bytes": 9668,
+      "path": "scheletro/src/Chiavi.php",
+      "sha256": "1079aba436b276887b2cfa7a0a71998c3443ffd2848e6e30e183dc827b084702"
+    },
+    {
+      "bytes": 26413,
+      "path": "scheletro/src/Fabbrica.php",
+      "sha256": "932d7e181f93c603772862d4ae24db094d0d839276db9b0d49b3834472e68c61"
+    },
+    {
+      "bytes": 4671,
+      "path": "scheletro/src/Firma.php",
+      "sha256": "1765d9bf38bf71a499d6965a4c1ff85341d803469fcdf26e2c1fed6074adadca"
+    },
+    {
+      "bytes": 4341,
+      "path": "scheletro/src/Letture.php",
+      "sha256": "339ca3b9c323bdb5a031dd41e5474cdcd107c381249142e9a659d88e2f2a99e0"
+    },
+    {
+      "bytes": 12360,
+      "path": "scheletro/src/Nodo.php",
+      "sha256": "ff404d1264624eef1fc8def7fd316408ad5c4070a85fa90888e86790fd92a785"
+    },
+    {
+      "bytes": 977,
+      "path": "scheletro/src/Piano.php",
+      "sha256": "5e63130979edb0be355a930015b83324aad04ec19600bf8aa80184184aaa0323"
+    },
+    {
+      "bytes": 7458,
+      "path": "scheletro/src/Ricevuta.php",
+      "sha256": "424390cdf15838fc7cd35f3f1d452f7727ab33f322cc6cb1c822a5cebd781924"
+    },
+    {
+      "bytes": 5868,
+      "path": "scheletro/src/Stato.php",
+      "sha256": "45ff2b4a6ba01569cfb4835153d8bbfc57a17d8255354092a7fca5663b1e805e"
+    },
+    {
+      "bytes": 631,
+      "path": "scheletro/src/Testo.php",
+      "sha256": "99a69c0e3d0e195b02d257e27b2f4b2c282586b704ab189680330bb24f5d783a"
+    }
+  ],
+  "schema": "distinta/1"
+}

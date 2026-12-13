@@ -1,0 +1,75 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-store-demo 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/abilities.generato.php:13
+msgid "Check demo start (off)"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Checks whether a demo could start for a task and a language. Turned off in this release until the store owner decides on live demos, so it always answers that the check is not enabled; it never starts, creates or writes anything."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Demos listed: %1$d. Catalogue entries refused: %2$d."
+msgstr ""
+
+#: admin/Pagina.php:19
+msgid "Kat3x Store Demo"
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "List store demos"
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Lists the synthetic product demos of the store catalogue with product, release, release ZIP fingerprint, allowed tasks, languages and the public snapshot, plus the catalogue entries refused with their reason. Read only: nothing is started or written."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Read demo snapshot"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Returns one published and approved snapshot of a demo run by its opaque reference: release, ZIP fingerprint, receipt state, counts, limits and whether a newer release superseded it. An unknown reference returns no snapshot, an unpublished one is refused and an unclean one is withheld."
+msgstr ""
+
+#: kat3x-store-demo.php:72
+msgid "Synthetic product demos of the store and their public snapshots."
+msgstr ""
+
+#: kat3x-store-demo.php:79
+msgid "The request has a field or a value that is not accepted."
+msgstr ""
+
+#: admin/Pagina.php:20
+msgid "Visitors can see the demos listed here and read their approved snapshots. Live demo starts are off until you decide."
+msgstr ""
+
+#: admin/Pagina.php:17
+msgid "You are not allowed to see this page."
+msgstr ""
+

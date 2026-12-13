@@ -1,0 +1,117 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-localization-requests 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/Pagina.php:31
+msgid "Catalogue of products and guides: connected."
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "Catalogue of products and guides: not connected."
+msgstr ""
+
+#: admin/Pagina.php:32
+msgid "Checked translations: connected."
+msgstr ""
+
+#: admin/Pagina.php:32
+msgid "Checked translations: not connected."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Find an existing translation"
+msgstr ""
+
+#: admin/Pagina.php:25
+msgid "Language list: connected, %d language."
+msgid_plural "Language list: connected, %d languages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/Pagina.php:27
+msgid "Language list: not connected. The list of languages is empty."
+msgstr ""
+
+#: admin/Pagina.php:29
+msgid "Language list: received but malformed. Nothing can be checked until it is fixed."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "List the supported languages"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Looks for a qualified public translation of a product interface or of a public guide in one language. Answers whether it exists, its fingerprint and the part of the store that delivers it, or the declared fallback language. Never returns translated text."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Preview a language request"
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Previews a language request of a signed-in customer for a product release or a guide they are entitled to: whether a translation already exists, its state and whether human review is required. The request itself is not sent and nothing is stored."
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Reads the published language registry of the store: every language with its code, WordPress locale, direction, fallback chain and qualification state for interface and documents, plus the registry revision and fingerprint. Nothing is changed."
+msgstr ""
+
+#: dominio/abilities.generato.php:25
+msgid "Send a language request"
+msgstr ""
+
+#: admin/Pagina.php:34
+msgid "Sending a new language request is not enabled in this version. Nothing is translated here and no file is delivered from this page."
+msgstr ""
+
+#: dominio/abilities.generato.php:31
+msgid "Show my language requests"
+msgstr ""
+
+#: dominio/abilities.generato.php:32
+msgid "Shows the state of the language requests of the signed-in customer only, as the translation workshop reports them: received, in progress, under review, qualified, rejected or suspended, with the fallback language when one applies. Nothing is changed."
+msgstr ""
+
+#: kat3x-localization-requests.php:96
+msgid "Supported languages, existing translations and the state of your own language requests."
+msgstr ""
+
+#: kat3x-localization-requests.php:103
+msgid "The request was refused: a field is missing, unknown or malformed."
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "This plugin tells your customers in which languages your plugins and guides can be read, whether a checked translation already exists, and how their own language requests are going."
+msgstr ""
+
+#: dominio/abilities.generato.php:26
+msgid "Would record a language request in the request register of this plugin and pass it to the translation workshop. Not enabled in this release: every call is refused with a fixed code and nothing is recorded, sent or charged."
+msgstr ""
+
+#: admin/Pagina.php:16
+msgid "You are not allowed to see this page."
+msgstr ""
+

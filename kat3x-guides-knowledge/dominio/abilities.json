@@ -1,0 +1,1361 @@
+{
+ "schema": "kat3x.abilities/0.1",
+ "product": "kat3x-guides-knowledge",
+ "abilities": [
+  {
+   "name": "kat3x-guides-knowledge/guides-search",
+   "title": "Search the published guides",
+   "description": "Searches the sections of the published guides of plugin releases for a short text in one language, with the sources of each hit, the release and a cursor for the next page. Nothing is changed.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "query",
+     "lang"
+    ],
+    "properties": {
+     "lang": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+     },
+     "release": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 14
+     },
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "schema": {
+      "type": "string",
+      "enum": [
+       "s03.response/0.1"
+      ]
+     },
+     "capability_version": {
+      "type": "string",
+      "enum": [
+       "0.1.0"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "EMPTY",
+       "STANTIO",
+       "VALIDATION_FAILED",
+       "NOT_FOUND",
+       "NON_VERIFICABILE"
+      ]
+     },
+     "product_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "release": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "doc_revision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_requested": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_served": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source_set_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bundle_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "observed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "document_id": {
+           "type": "string"
+          },
+          "lang": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "section_id": {
+           "type": "string"
+          },
+          "section_title": {
+           "type": "string"
+          },
+          "snippet": {
+           "type": "string"
+          },
+          "product_id": {
+           "type": "string"
+          },
+          "release": {
+           "type": "string"
+          },
+          "stale": {
+           "type": "boolean"
+          },
+          "citations": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "claim_id": {
+              "type": "string"
+             },
+             "source_public_id": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "document_id": {
+              "type": "string"
+             },
+             "section_id": {
+              "type": "string"
+             },
+             "release": {
+              "type": "string"
+             },
+             "doc_revision": {
+              "type": "string"
+             },
+             "canonical_public_ref": {
+              "type": "string"
+             },
+             "source_digest": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+             }
+            },
+            "required": [
+             "claim_id",
+             "source_public_id",
+             "document_id",
+             "section_id",
+             "release",
+             "doc_revision",
+             "canonical_public_ref",
+             "source_digest"
+            ]
+           }
+          }
+         },
+         "required": [
+          "document_id",
+          "lang",
+          "title",
+          "section_id",
+          "section_title",
+          "snippet",
+          "product_id",
+          "release",
+          "stale",
+          "citations"
+         ]
+        }
+       },
+       "next_cursor": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "total": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "claim_id": {
+         "type": "string"
+        },
+        "source_public_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "document_id": {
+         "type": "string"
+        },
+        "section_id": {
+         "type": "string"
+        },
+        "release": {
+         "type": "string"
+        },
+        "doc_revision": {
+         "type": "string"
+        },
+        "canonical_public_ref": {
+         "type": "string"
+        },
+        "source_digest": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       },
+       "required": [
+        "claim_id",
+        "source_public_id",
+        "document_id",
+        "section_id",
+        "release",
+        "doc_revision",
+        "canonical_public_ref",
+        "source_digest"
+       ]
+      }
+     },
+     "coverage": {
+      "type": "string",
+      "enum": [
+       "documentazione_pubblicata_non_osservazione_del_sito"
+      ]
+     },
+     "reason_code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "input_non_valido",
+       "locale_non_supportata",
+       "nessuna_guida",
+       "nessuna_release_pubblicata",
+       "release_assente",
+       "cursore_non_valido",
+       "cursore_scaduto",
+       "contenuto_stantio",
+       null
+      ]
+     },
+     "limits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^lingua_di_ripiego:"
+      }
+     }
+    },
+    "required": [
+     "schema",
+     "capability_version",
+     "status",
+     "product_id",
+     "release",
+     "doc_revision",
+     "lang_requested",
+     "lang_served",
+     "source_set_sha256",
+     "bundle_sha256",
+     "observed_at",
+     "data",
+     "citations",
+     "coverage",
+     "reason_code",
+     "limits"
+    ]
+   },
+   "errors": [
+    "validation_failed",
+    "not_found",
+    "non_verificabile"
+   ],
+   "bench_cases": [
+    "S03-C16",
+    "S03-C21",
+    "S03-C33"
+   ]
+  },
+  {
+   "name": "kat3x-guides-knowledge/guides-get",
+   "title": "Read one guide",
+   "description": "Returns one published guide, or one of its sections, in the requested language or its declared fallback, with notices, cited facts, sources and the release it belongs to. Nothing is changed.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "document_id",
+     "lang"
+    ],
+    "properties": {
+     "lang": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+     },
+     "release": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 14
+     },
+     "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "section_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "schema": {
+      "type": "string",
+      "enum": [
+       "s03.response/0.1"
+      ]
+     },
+     "capability_version": {
+      "type": "string",
+      "enum": [
+       "0.1.0"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "STANTIO",
+       "VALIDATION_FAILED",
+       "NOT_FOUND",
+       "NON_VERIFICABILE"
+      ]
+     },
+     "product_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "release": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "doc_revision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_requested": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_served": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source_set_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bundle_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "observed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "document_id": {
+        "type": "string"
+       },
+       "lang": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "guide",
+         "reference"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "document_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "sections": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "section_id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "claims": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "section_id",
+          "title",
+          "claims"
+         ]
+        }
+       },
+       "text": {
+        "type": "string"
+       },
+       "form": {
+        "type": "string",
+        "enum": [
+         "completa",
+         "da_semplificare",
+         "riferimento_tecnico"
+        ]
+       },
+       "form_reasons": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "closed_list_words": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "notices": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "direction": {
+        "type": "string",
+        "enum": [
+         "ltr",
+         "rtl"
+        ]
+       },
+       "link": {
+        "type": "string"
+       },
+       "languages_available": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "languages_missing": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "five_languages_complete": {
+        "type": "boolean"
+       },
+       "notice": {
+        "type": "string"
+       }
+      }
+     },
+     "citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "claim_id": {
+         "type": "string"
+        },
+        "source_public_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "document_id": {
+         "type": "string"
+        },
+        "section_id": {
+         "type": "string"
+        },
+        "release": {
+         "type": "string"
+        },
+        "doc_revision": {
+         "type": "string"
+        },
+        "canonical_public_ref": {
+         "type": "string"
+        },
+        "source_digest": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       },
+       "required": [
+        "claim_id",
+        "source_public_id",
+        "document_id",
+        "section_id",
+        "release",
+        "doc_revision",
+        "canonical_public_ref",
+        "source_digest"
+       ]
+      }
+     },
+     "coverage": {
+      "type": "string",
+      "enum": [
+       "documentazione_pubblicata_non_osservazione_del_sito"
+      ]
+     },
+     "reason_code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "input_non_valido",
+       "locale_non_supportata",
+       "nessuna_guida",
+       "nessuna_release_pubblicata",
+       "release_assente",
+       "lingua_mancante",
+       "sezione_assente",
+       "release_storica",
+       "fonte_cambiata",
+       null
+      ]
+     },
+     "limits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^lingua_di_ripiego:"
+      }
+     }
+    },
+    "required": [
+     "schema",
+     "capability_version",
+     "status",
+     "product_id",
+     "release",
+     "doc_revision",
+     "lang_requested",
+     "lang_served",
+     "source_set_sha256",
+     "bundle_sha256",
+     "observed_at",
+     "data",
+     "citations",
+     "coverage",
+     "reason_code",
+     "limits"
+    ]
+   },
+   "errors": [
+    "validation_failed",
+    "not_found",
+    "non_verificabile"
+   ],
+   "bench_cases": [
+    "S03-C06",
+    "S03-C07",
+    "S03-C09",
+    "S03-C17",
+    "S03-C24",
+    "S03-C37"
+   ]
+  },
+  {
+   "name": "kat3x-guides-knowledge/product-help",
+   "title": "Read the steps of a task",
+   "description": "Returns the documented steps of one task of a plugin release: prerequisites, steps, how to check the result, how to recover and the limits, with the facts it cites. Nothing is changed.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "product_id",
+     "task_id",
+     "lang"
+    ],
+    "properties": {
+     "lang": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+     },
+     "release": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 14
+     },
+     "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "schema": {
+      "type": "string",
+      "enum": [
+       "s03.response/0.1"
+      ]
+     },
+     "capability_version": {
+      "type": "string",
+      "enum": [
+       "0.1.0"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "STANTIO",
+       "VALIDATION_FAILED",
+       "NOT_FOUND",
+       "NON_VERIFICABILE"
+      ]
+     },
+     "product_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "release": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "doc_revision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_requested": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_served": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source_set_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bundle_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "observed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "task_id": {
+        "type": "string"
+       },
+       "title": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "prerequisites": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "steps": {
+        "type": "array"
+       },
+       "verification": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "recovery": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "limits": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "claims": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "claim_id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string",
+           "enum": [
+            "fatto",
+            "deduzione",
+            "interpretazione"
+           ]
+          },
+          "parents": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "attestation": {
+           "type": "string",
+           "enum": [
+            "documentata"
+           ]
+          },
+          "observed_on_site": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "claim_id",
+          "kind",
+          "parents",
+          "attestation",
+          "observed_on_site"
+         ]
+        }
+       },
+       "observed_on_site": {
+        "type": "boolean"
+       },
+       "languages_available": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "languages_missing": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "five_languages_complete": {
+        "type": "boolean"
+       },
+       "notice": {
+        "type": "string"
+       }
+      }
+     },
+     "citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "claim_id": {
+         "type": "string"
+        },
+        "source_public_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "document_id": {
+         "type": "string"
+        },
+        "section_id": {
+         "type": "string"
+        },
+        "release": {
+         "type": "string"
+        },
+        "doc_revision": {
+         "type": "string"
+        },
+        "canonical_public_ref": {
+         "type": "string"
+        },
+        "source_digest": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       },
+       "required": [
+        "claim_id",
+        "source_public_id",
+        "document_id",
+        "section_id",
+        "release",
+        "doc_revision",
+        "canonical_public_ref",
+        "source_digest"
+       ]
+      }
+     },
+     "coverage": {
+      "type": "string",
+      "enum": [
+       "documentazione_pubblicata_non_osservazione_del_sito"
+      ]
+     },
+     "reason_code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "input_non_valido",
+       "locale_non_supportata",
+       "nessuna_guida",
+       "nessuna_release_pubblicata",
+       "release_assente",
+       "pack_assente",
+       "funzione_assente",
+       "lingua_mancante",
+       "release_storica",
+       "fonte_cambiata",
+       null
+      ]
+     },
+     "limits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^lingua_di_ripiego:"
+      }
+     }
+    },
+    "required": [
+     "schema",
+     "capability_version",
+     "status",
+     "product_id",
+     "release",
+     "doc_revision",
+     "lang_requested",
+     "lang_served",
+     "source_set_sha256",
+     "bundle_sha256",
+     "observed_at",
+     "data",
+     "citations",
+     "coverage",
+     "reason_code",
+     "limits"
+    ]
+   },
+   "errors": [
+    "validation_failed",
+    "not_found",
+    "non_verificabile"
+   ],
+   "bench_cases": [
+    "S03-C04",
+    "S03-C05",
+    "S03-C14",
+    "S03-C18",
+    "S03-C20"
+   ]
+  },
+  {
+   "name": "kat3x-guides-knowledge/troubleshooting-lookup",
+   "title": "Look up a known problem",
+   "description": "Returns what the documentation says about one known problem of a plugin release: probable cause, evidence to collect, remedy and its limit. The cause is documented, not observed on the site. Nothing is changed.",
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "product_id",
+     "symptom_id",
+     "lang"
+    ],
+    "properties": {
+     "lang": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+     },
+     "release": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 14
+     },
+     "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "symptom_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "schema": {
+      "type": "string",
+      "enum": [
+       "s03.response/0.1"
+      ]
+     },
+     "capability_version": {
+      "type": "string",
+      "enum": [
+       "0.1.0"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "OK",
+       "STANTIO",
+       "VALIDATION_FAILED",
+       "NOT_FOUND",
+       "NON_VERIFICABILE"
+      ]
+     },
+     "product_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "release": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "doc_revision": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_requested": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lang_served": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source_set_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bundle_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "observed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "symptom_id": {
+        "type": "string"
+       },
+       "symptom": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "probable_cause": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "cause_status": {
+        "type": "string",
+        "enum": [
+         "documentata_non_osservata"
+        ]
+       },
+       "evidence_needed": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "remedy_and_limit": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "array",
+         "object",
+         "null"
+        ]
+       },
+       "observed_on_site": {
+        "type": "boolean"
+       },
+       "claims": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "claim_id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string",
+           "enum": [
+            "fatto",
+            "deduzione",
+            "interpretazione"
+           ]
+          },
+          "parents": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "attestation": {
+           "type": "string",
+           "enum": [
+            "documentata"
+           ]
+          },
+          "observed_on_site": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "claim_id",
+          "kind",
+          "parents",
+          "attestation",
+          "observed_on_site"
+         ]
+        }
+       },
+       "languages_available": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "five_languages_complete": {
+        "type": "boolean"
+       },
+       "notice": {
+        "type": "string"
+       }
+      }
+     },
+     "citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "claim_id": {
+         "type": "string"
+        },
+        "source_public_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "document_id": {
+         "type": "string"
+        },
+        "section_id": {
+         "type": "string"
+        },
+        "release": {
+         "type": "string"
+        },
+        "doc_revision": {
+         "type": "string"
+        },
+        "canonical_public_ref": {
+         "type": "string"
+        },
+        "source_digest": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "pattern": "^[0-9a-f]{64}$"
+        }
+       },
+       "required": [
+        "claim_id",
+        "source_public_id",
+        "document_id",
+        "section_id",
+        "release",
+        "doc_revision",
+        "canonical_public_ref",
+        "source_digest"
+       ]
+      }
+     },
+     "coverage": {
+      "type": "string",
+      "enum": [
+       "documentazione_pubblicata_non_osservazione_del_sito"
+      ]
+     },
+     "reason_code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "input_non_valido",
+       "locale_non_supportata",
+       "nessuna_guida",
+       "nessuna_release_pubblicata",
+       "release_assente",
+       "pack_assente",
+       "sintomo_assente",
+       "lingua_mancante",
+       "release_storica",
+       "fonte_cambiata",
+       null
+      ]
+     },
+     "limits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^lingua_di_ripiego:"
+      }
+     }
+    },
+    "required": [
+     "schema",
+     "capability_version",
+     "status",
+     "product_id",
+     "release",
+     "doc_revision",
+     "lang_requested",
+     "lang_served",
+     "source_set_sha256",
+     "bundle_sha256",
+     "observed_at",
+     "data",
+     "citations",
+     "coverage",
+     "reason_code",
+     "limits"
+    ]
+   },
+   "errors": [
+    "validation_failed",
+    "not_found",
+    "non_verificabile"
+   ],
+   "bench_cases": [
+    "S03-C19"
+   ]
+  }
+ ]
+}

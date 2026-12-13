@@ -1,0 +1,315 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-store-catalog 0.1.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: scheletro/componenti/faccia/Faccia.php:181
+msgid "A browser assistant you chose can also read these answers. It only reads: nothing on this site changes."
+msgstr ""
+
+#: dominio/Scheda.php:62
+msgid "An example"
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:183
+msgid "Another script on this page already uses one of these names. A browser assistant cannot use this box, but you still can."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:265
+msgid "Ask"
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:179
+msgid "Ask a question here. The answer comes from this site only."
+msgstr ""
+
+#: dominio/Scheda.php:65
+msgid "Buy"
+msgstr ""
+
+#: dominio/Scheda.php:51 dominio/Scheda.php:52
+msgid "Buy this plugin"
+msgstr ""
+
+#: admin/Pagina.php:56
+msgid "Catalog revision %1$d, plugins shown: %2$d."
+msgstr ""
+
+#: dominio/abilities.generato.php:25
+msgid "Check WordPress and WooCommerce versions"
+msgstr ""
+
+#: dominio/abilities.generato.php:26
+msgid "Checks one plugin release against a WordPress and a WooCommerce version. The answer is verified only when a recorded combination with its proof exists; otherwise it stays unknown."
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Compare two plugins on facts with sources"
+msgstr ""
+
+#: dominio/Scheda.php:75
+msgid "Fact"
+msgstr ""
+
+#: kat3x-store-catalog.php:105
+msgid "Facts to compare, separated by a comma"
+msgstr ""
+
+#: dominio/Scheda.php:66
+msgid "First guide"
+msgstr ""
+
+#: kat3x-store-catalog.php:102
+msgid "How many results (1 to 20)"
+msgstr ""
+
+#: dominio/Scheda.php:30
+msgid "It needs WordPress %s or newer and WooCommerce."
+msgstr ""
+
+#: admin/Pagina.php:14 admin/Pagina.php:38
+msgid "Kat3x Store Catalog"
+msgstr ""
+
+#: kat3x-store-catalog.php:101
+msgid "Language code, for example en"
+msgstr ""
+
+#: admin/Pagina.php:65
+msgid "Load language package"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: kat3x-store-catalog.php:102
+msgid "Next page code, from a previous answer"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/Scheda.php:91
+msgid "Not known: no source yet."
+msgstr ""
+
+#: kat3x-store-catalog.php:103
+msgid "Plugin code, for example from a search answer"
+msgstr ""
+
+#: admin/Pagina.php:61
+msgid "Plugin to withdraw"
+msgstr ""
+
+#: kat3x-store-catalog.php:104
+msgid "Plugin version, for example 1.2.0"
+msgstr ""
+
+#: dominio/Scheda.php:64
+msgid "Price"
+msgstr ""
+
+#: dominio/Scheda.php:43
+msgid "Price not available yet."
+msgstr ""
+
+#: dominio/Scheda.php:46
+msgid "Price: %1$s %2$s"
+msgstr ""
+
+#: kat3x-store-catalog.php:103
+msgid "Problem code, from a previous answer"
+msgstr ""
+
+#: kat3x-store-catalog.php:80
+msgid "Public, read-only catalog of Kat3x plugins."
+msgstr ""
+
+#: admin/Pagina.php:63
+msgid "Publish approved releases"
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Puts two plugins side by side on the requested facts. Every fact carries its source or is marked unknown; no rating, ranking or winner is given, and the conflict of interest is stated."
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read one plugin sheet"
+msgstr ""
+
+#: dominio/Scheda.php:55
+msgid "Read the first guide"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:187
+msgid "Reading the answer..."
+msgstr ""
+
+#: admin/Pagina.php:63
+msgid "Receive release"
+msgstr ""
+
+#: admin/Pagina.php:58
+msgid "Release file (s04 JSON)"
+msgstr ""
+
+#: admin/Pagina.php:64
+msgid "Restore previous revision"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Returns the public sheet of one plugin: release and archive digest, texts in the requested language, declared compatibility, facts with sources and live shop availability. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:59
+msgid "SHA-256 of the release file"
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Search the plugin catalog"
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Searches the published plugin catalog by words or by problem code and returns a page of matching plugins with name, release and the problem each one solves. Reads approved catalog data only."
+msgstr ""
+
+#: admin/Pagina.php:39
+msgid "Shows which plugin solves which shop problem. Prices, stock and checkout stay in WooCommerce. A release appears only after the exit check and the release approval."
+msgstr ""
+
+#: dominio/Scheda.php:87
+msgid "Source: %s"
+msgstr ""
+
+#: admin/Pagina.php:14
+msgid "Store Catalog"
+msgstr ""
+
+#: admin/Pagina.php:60
+msgid "Texts and facts (JSON)"
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:188
+msgid "The answer could not be read. Please try again."
+msgstr ""
+
+#: dominio/Prodotto.php:108
+msgid "The catalog cannot be read right now. Please try again later."
+msgstr ""
+
+#: dominio/Scheda.php:56
+msgid "The guide for this version is not ready yet."
+msgstr ""
+
+#: dominio/Scheda.php:74
+msgid "The people who run this shop also sell these plugins. Check the sources before you choose."
+msgstr ""
+
+#: dominio/Scheda.php:59
+msgid "The problem it solves"
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:190
+msgid "The request is too long. Please shorten it and try again."
+msgstr ""
+
+#: dominio/Prodotto.php:106 scheletro/componenti/faccia/Faccia.php:189 scheletro/componenti/faccia/Faccia.php:191
+msgid "The request was not accepted. Please check what you typed and try again."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:186
+msgid "This box is not available right now. Please try again later."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:184
+msgid "This box is off because one of its files is not the expected one. Please tell the site owner."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:185
+msgid "This box is off because one of its questions is not open to visitors."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:180
+msgid "This box works in your browser. The answers come from this site only."
+msgstr ""
+
+#: scheletro/componenti/faccia/Faccia.php:182
+msgid "This page already offers as many tools as a browser assistant can take. The box below still works for you."
+msgstr ""
+
+#: kat3x-store-catalog.php:106
+msgid "Translation plugin you use, if any"
+msgstr ""
+
+#: kat3x-store-catalog.php:104
+msgid "Two plugin codes, separated by a comma"
+msgstr ""
+
+#: dominio/Prodotto.php:107
+msgid "We cannot confirm this information."
+msgstr ""
+
+#: dominio/Prodotto.php:105
+msgid "We could not find this plugin in the catalog."
+msgstr ""
+
+#: dominio/Scheda.php:40
+msgid "We have not tried it on a test shop yet."
+msgstr ""
+
+#: dominio/Scheda.php:36
+msgid "We tried it on WordPress %1$s and on WooCommerce %2$s."
+msgstr ""
+
+#: kat3x-store-catalog.php:101
+msgid "What do you need? For example: product list errors"
+msgstr ""
+
+#: dominio/Scheda.php:60
+msgid "What it does"
+msgstr ""
+
+#: dominio/Scheda.php:61
+msgid "What it does not do"
+msgstr ""
+
+#: dominio/Scheda.php:63
+msgid "What you need"
+msgstr ""
+
+#: admin/Pagina.php:64
+msgid "Withdraw plugin"
+msgstr ""
+
+#: admin/Pagina.php:37
+msgid "You are not allowed to open this page."
+msgstr ""
+
+#: dominio/Scheda.php:53
+msgid "You cannot buy this plugin yet."
+msgstr ""
+
+#: kat3x-store-catalog.php:106
+msgid "Your WooCommerce version, for example 11.2.1"
+msgstr ""
+
+#: kat3x-store-catalog.php:105
+msgid "Your WordPress version, for example 7.1.3"
+msgstr ""
+

@@ -1,0 +1,143 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-license-updates-bridge 0.1.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/Pagina.php:57
+msgid "Approve"
+msgstr ""
+
+#: admin/Pagina.php:67
+msgid "Done: customers get the previous release again."
+msgstr ""
+
+#: admin/Pagina.php:66
+msgid "Done: customers now get this release."
+msgstr ""
+
+#: admin/Pagina.php:65
+msgid "Done: the approval is recorded."
+msgstr ""
+
+#: admin/Pagina.php:34
+msgid "Example: an order paid on 1 March gives downloads and updates until 1 March of the next year. A refunded line stops new downloads and updates for that line only."
+msgstr ""
+
+#: admin/Pagina.php:57
+msgid "Go back to the previous release"
+msgstr ""
+
+#: admin/Pagina.php:13
+msgid "Kat3x License Updates Bridge"
+msgstr ""
+
+#: admin/Pagina.php:13 admin/Pagina.php:32
+msgid "Licenses and updates"
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "List available purchased downloads"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Lists the currently published download for a purchased product when the account right is active and the archive bytes match the recorded digest. An unavailable download returns an empty list."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: admin/Pagina.php:69
+msgid "Not done: check that you may approve releases, that the release exists and that its file matches."
+msgstr ""
+
+#: admin/Pagina.php:53
+msgid "Only the person who approves releases can approve, publish or go back to the previous release."
+msgstr ""
+
+#: admin/Pagina.php:56
+msgid "Plugin"
+msgstr ""
+
+#: kat3x-license-updates-bridge.php:71
+msgid "Private reads of your own licenses, downloads and updates."
+msgstr ""
+
+#: admin/Pagina.php:33
+msgid "Problem: a customer needs to know what they bought, what they can download and which updates they are owed. This page shows the rules the shop uses today."
+msgstr ""
+
+#: admin/Pagina.php:57
+msgid "Publish"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read purchased license rights"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Read updates for a purchased plugin"
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Reads the currently published release for a purchased plugin and the selected site, with update availability, compatibility data and the previous release. The site reference does not prove ownership."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Reads the signed-in customer account rights for one purchased product, including expiry, revocation and the selected project revision. The current order remains the authority."
+msgstr ""
+
+#: admin/Pagina.php:56
+msgid "Release"
+msgstr ""
+
+#: admin/Pagina.php:52
+msgid "Release approval"
+msgstr ""
+
+#: admin/Pagina.php:58
+msgid "Send"
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "Setting"
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "Source"
+msgstr ""
+
+#: admin/Pagina.php:40
+msgid "These are provisional settings. A developer changes one with its WordPress filter, named in the developer guide; nothing else needs to change."
+msgstr ""
+
+#: dominio/Prodotto.php:267
+msgid "This download link is not valid any more. Open My account > Downloads to get a fresh link."
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "Value now"
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "You do not have permission to open this page."
+msgstr ""
+

@@ -1,0 +1,531 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-catalog-guard 0.5.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/Pagina.php:256
+msgid "1. Load"
+msgstr ""
+
+#: admin/Pagina.php:272
+msgid "2. Match columns"
+msgstr ""
+
+#: admin/Pagina.php:306
+msgid "3. Result"
+msgstr ""
+
+#: admin/Pagina.php:337
+msgid "4. Download"
+msgstr ""
+
+#: admin/Pagina.php:264
+msgid "5. Check a receipt signature"
+msgstr ""
+
+#: admin/Pagina.php:44
+msgid "A referenced content has changed."
+msgstr ""
+
+#: admin/Pagina.php:252
+msgid "Admission code"
+msgstr ""
+
+#: admin/Pagina.php:293
+msgid "After import"
+msgstr ""
+
+#: admin/Pagina.php:327
+msgid "All types"
+msgstr ""
+
+#: admin/Pagina.php:280
+msgid "Alternatives:"
+msgstr ""
+
+#: admin/Pagina.php:34
+msgid "Ambiguous reading"
+msgstr ""
+
+#: admin/Pagina.php:293
+msgid "Before import"
+msgstr ""
+
+#: admin/Pagina.php:313
+msgid "Both readings use the same database; their independence concerns the layers above it."
+msgstr ""
+
+#: admin/Pagina.php:39
+msgid "Case only"
+msgstr ""
+
+#: kat3x-catalog-guard.php:92
+msgid "Catalog Guard"
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Catalog Guard status"
+msgstr ""
+
+#: admin/Pagina.php:70
+msgid "Catalog Guard user guide in English, Italian, German, French and Spanish: docs/ inside the plugin."
+msgstr ""
+
+#: admin/Pagina.php:336
+msgid "Change column mapping"
+msgstr ""
+
+#: admin/Pagina.php:266
+msgid "Check signature"
+msgstr ""
+
+#: admin/Pagina.php:278
+msgid "Choose a column"
+msgstr ""
+
+#: admin/Pagina.php:286
+msgid "Comma decimal, dot thousands"
+msgstr ""
+
+#: admin/Pagina.php:66
+msgid "Common problems"
+msgstr ""
+
+#: admin/Pagina.php:295
+msgid "Compare"
+msgstr ""
+
+#: admin/Pagina.php:60
+msgid "Compare lists or read the store"
+msgstr ""
+
+#: admin/Pagina.php:238
+msgid "Compare product lists or read the store. Catalog Guard does not change the catalog."
+msgstr ""
+
+#: admin/Pagina.php:59
+msgid "Compare recurring price lists or check a catalog after an import before handing a report to a client. Catalog Guard reports differences, duplicate keys and ambiguous readings. It does not import or change products and does not certify an importer."
+msgstr ""
+
+#: admin/Pagina.php:259
+msgid "Compare two files"
+msgstr ""
+
+#: admin/Pagina.php:260
+msgid "Compare with the store (read only)"
+msgstr ""
+
+#: admin/Pagina.php:314
+msgid "Complete"
+msgstr ""
+
+#: admin/Pagina.php:251
+msgid "Create a new identity"
+msgstr ""
+
+#: admin/Pagina.php:252
+msgid "Create an admission request"
+msgstr ""
+
+#: admin/Pagina.php:64
+msgid "Data and privacy"
+msgstr ""
+
+#: admin/Pagina.php:323
+msgid "Difference A minus B"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Difference class"
+msgstr ""
+
+#: admin/Pagina.php:32
+msgid "Different value"
+msgstr ""
+
+#: admin/Pagina.php:286
+msgid "Dot decimal, comma thousands"
+msgstr ""
+
+#: admin/Pagina.php:338
+msgid "Download exceptions CSV"
+msgstr ""
+
+#: admin/Pagina.php:338
+msgid "Download local report JSON (unsigned)"
+msgstr ""
+
+#: admin/Pagina.php:339
+msgid "Download signed receipt JSON (names omitted)"
+msgstr ""
+
+#: admin/Pagina.php:33
+msgid "Duplicate key"
+msgstr ""
+
+#: admin/Pagina.php:36
+msgid "Duplicate keys"
+msgstr ""
+
+#: admin/Pagina.php:39
+msgid "Edge spaces only"
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "Exact alias"
+msgstr ""
+
+#: admin/Pagina.php:327
+msgid "Exceptions"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Field"
+msgstr ""
+
+#: admin/Pagina.php:317
+msgid "Fields not compared:"
+msgstr ""
+
+#: admin/Pagina.php:275
+msgid "File A"
+msgstr ""
+
+#: admin/Pagina.php:258
+msgid "File A (CSV, up to 5 MB)"
+msgstr ""
+
+#: admin/Pagina.php:275
+msgid "File B"
+msgstr ""
+
+#: admin/Pagina.php:261
+msgid "File B (required for two files)"
+msgstr ""
+
+#: admin/Pagina.php:327
+msgid "Filter by type"
+msgstr ""
+
+#: admin/Pagina.php:67
+msgid "If a column is not recognized, select its mapping explicitly or leave it unmatched; do not guess a total that needs it. Each CSV is limited to 5 MB, with 10000 data rows across the files. The page requires manage_woocommerce. Check the delimiter, encoding and decimal convention if a value cannot be read. Without intl the original Unicode difference is retained; Windows-1252 conversion needs iconv. Conflicting or stale readings need investigation, not an automatic approval."
+msgstr ""
+
+#: admin/Pagina.php:293
+msgid "Import phase"
+msgstr ""
+
+#: admin/Pagina.php:314
+msgid "Incomplete"
+msgstr ""
+
+#: admin/Pagina.php:53 admin/Pagina.php:237
+msgid "Kat3x Catalog Guard"
+msgstr ""
+
+#: admin/Pagina.php:251
+msgid "Keep the same identity"
+msgstr ""
+
+#: admin/Pagina.php:29 admin/Pagina.php:330
+msgid "Key"
+msgstr ""
+
+#: admin/Pagina.php:262
+msgid "Load files"
+msgstr ""
+
+#: admin/Pagina.php:61
+msgid "Load two CSV files, confirm the proposed columns and decimal convention, then compare. Only SKU is required. For a store comparison, load File A, choose the read-only store mode, the import phase and optionally whole-catalog scope. Review exceptions and stock/value reconciliation; an unmapped field cannot be compared. Start with the demonstration sample."
+msgstr ""
+
+#: admin/Pagina.php:36
+msgid "Matched keys"
+msgstr ""
+
+#: admin/Pagina.php:29
+msgid "Name"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "No proposal"
+msgstr ""
+
+#: admin/Pagina.php:248
+msgid "Node identity"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: admin/Pagina.php:254
+msgid "Node unavailable. Reactivate the plugin or review the local key."
+msgstr ""
+
+#: admin/Pagina.php:321
+msgid "Not calculable; missing evidence:"
+msgstr ""
+
+#: admin/Pagina.php:37
+msgid "Not comparable"
+msgstr ""
+
+#: admin/Pagina.php:278
+msgid "Not matched"
+msgstr ""
+
+#: admin/Pagina.php:32
+msgid "Only in A"
+msgstr ""
+
+#: admin/Pagina.php:33
+msgid "Only in B"
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "Parent"
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "Partial alias"
+msgstr ""
+
+#: admin/Pagina.php:28
+msgid "Permission is missing for a required source."
+msgstr ""
+
+#: admin/Pagina.php:30
+msgid "Price"
+msgstr ""
+
+#: admin/Pagina.php:285
+msgid "Price decimal convention"
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "Product type"
+msgstr ""
+
+#: admin/Pagina.php:315
+msgid "Products without SKU (not compared):"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Read the release, installation key identifier and contract identifiers."
+msgstr ""
+
+#: kat3x-catalog-guard.php:62
+msgid "Read the store now and sign the catalog comparison."
+msgstr ""
+
+#: kat3x-catalog-guard.php:93
+msgid "Read-only catalog comparison status."
+msgstr ""
+
+#: admin/Pagina.php:312
+msgid "Reasons:"
+msgstr ""
+
+#: admin/Pagina.php:251
+msgid "Rotate the signing key"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Row A"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Row B"
+msgstr ""
+
+#: admin/Pagina.php:22
+msgid "Sale ends"
+msgstr ""
+
+#: admin/Pagina.php:22
+msgid "Sale price"
+msgstr ""
+
+#: admin/Pagina.php:22
+msgid "Sale starts"
+msgstr ""
+
+#: admin/Pagina.php:250
+msgid "Save shop reference"
+msgstr ""
+
+#: admin/Pagina.php:250
+msgid "Shop reference"
+msgstr ""
+
+#: kat3x-catalog-guard.php:61
+msgid "Signed catalog receipt"
+msgstr ""
+
+#: admin/Pagina.php:62
+msgid "Signed receipt and its limits"
+msgstr ""
+
+#: admin/Pagina.php:301
+msgid "Signed receipts are off on this site: the PHP sodium extension is missing. You can still compare two files and download the local report. To turn signed receipts on, ask your hosting provider to enable the PHP sodium extension, for example from the PHP settings of your hosting panel, then deactivate and activate Catalog Guard again."
+msgstr ""
+
+#: admin/Pagina.php:30
+msgid "Status"
+msgstr ""
+
+#: admin/Pagina.php:30
+msgid "Stock"
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "Stock units"
+msgstr ""
+
+#: admin/Pagina.php:24
+msgid "The available evidence is incomplete."
+msgstr ""
+
+#: admin/Pagina.php:26
+msgid "The catalog changed during the readings."
+msgstr ""
+
+#: admin/Pagina.php:325
+msgid "The entire difference is explained by these categories."
+msgstr ""
+
+#: admin/Pagina.php:292
+msgid "The file describes the entire catalog (report unexpected products)"
+msgstr ""
+
+#: admin/Pagina.php:25
+msgid "The independent readings disagree; no value is selected."
+msgstr ""
+
+#: admin/Pagina.php:217
+msgid "The operation could not finish. Code:"
+msgstr ""
+
+#: admin/Pagina.php:65
+msgid "The plugin reads uploaded product lists and, in store mode, product catalog data. It reads no orders or customers and calls no external services. The local report contains full product names. Uploads are private temporary files retained for one hour and removed on cleanup. WP-Cron runs when WordPress receives requests, so cleanup may run later. If you choose assistance, the reduced receipt passes through your configured model and Kat3x; review those services before sharing it."
+msgstr ""
+
+#: admin/Pagina.php:27
+msgid "The reading could not finish."
+msgstr ""
+
+#: admin/Pagina.php:41
+msgid "The receipt has no signature."
+msgstr ""
+
+#: admin/Pagina.php:244
+msgid "The session has expired. Load the files again."
+msgstr ""
+
+#: admin/Pagina.php:42
+msgid "The signature check could not run."
+msgstr ""
+
+#: admin/Pagina.php:43
+msgid "The signature does not match the receipt."
+msgstr ""
+
+#: admin/Pagina.php:46
+msgid "The signature matches this installation key. This does not establish freshness or store truth."
+msgstr ""
+
+#: admin/Pagina.php:63
+msgid "The signature permits checks of integrity and signing key. The receipt describes the readings and comparisons declared by the node; it does not guarantee that the catalog is correct. A compromised site can sign false data. A signature does not establish store truth, freshness, revocation status, or importer compatibility. Both store readers use the same database; independence concerns the layers above it. A single reading gives partial coverage. The local report and signed ability response have different export policies; product names are omitted from the signed receipt."
+msgstr ""
+
+#: admin/Pagina.php:45
+msgid "The signing key is not known to this installation."
+msgstr ""
+
+#: admin/Pagina.php:63
+msgid "The signing key is stored in a database option with autoload disabled. Database access or code running on the site can read it. Protect backups and staging copies; use a new identity on each copy. Uninstalling does not revoke a key in an external register. Optional assistance uses the customer-configured connectors; the admission and kernel verification path still requires its own checks."
+msgstr ""
+
+#: admin/Pagina.php:323
+msgid "Total A"
+msgstr ""
+
+#: admin/Pagina.php:323
+msgid "Total B"
+msgstr ""
+
+#: admin/Pagina.php:319
+msgid "Totals reconciliation"
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Two complete independent readings agree. This does not establish store truth."
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Type"
+msgstr ""
+
+#: admin/Pagina.php:40
+msgid "Unicode normalization is unavailable; the original difference is retained."
+msgstr ""
+
+#: admin/Pagina.php:38
+msgid "Unicode normalization only"
+msgstr ""
+
+#: admin/Pagina.php:34
+msgid "Unreadable value"
+msgstr ""
+
+#: admin/Pagina.php:267
+msgid "Uploads are retained for one hour and removed on the next cleanup. The local report contains the full comparison; the signed receipt omits product names."
+msgstr ""
+
+#: admin/Pagina.php:263
+msgid "Use the demonstration sample"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Value A"
+msgstr ""
+
+#: admin/Pagina.php:330
+msgid "Value B"
+msgstr ""
+
+#: admin/Pagina.php:35
+msgid "Value in cents"
+msgstr ""
+
+#: admin/Pagina.php:69
+msgid "Version 0.4.0"
+msgstr ""
+
+#: admin/Pagina.php:58
+msgid "What Catalog Guard does"
+msgstr ""
+
+#: admin/Pagina.php:86
+msgid "You do not have permission to use Catalog Guard."
+msgstr ""
+

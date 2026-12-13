@@ -1,0 +1,327 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-seo-coherence 0.1.3\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/Prodotto.php:204
+msgid "%d other item of the questions could not be read."
+msgid_plural "%d other items of the questions could not be read."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dominio/Prodotto.php:201
+msgid "%d question in the structured data is not in the page text. People cannot see it. Show the same question and answer on the page, or remove it from the structured data."
+msgid_plural "%d questions in the structured data are not in the page text. People cannot see them. Show the same questions and answers on the page, or remove them from the structured data."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dominio/Prodotto.php:183
+msgid "%d structured data blocks on this page cannot be read: they are malformed. Find the plugin or theme that prints them and tell its author."
+msgstr ""
+
+#: dominio/Prodotto.php:156
+msgid "A main address sent by the web server as a header."
+msgstr ""
+
+#: dominio/Prodotto.php:114
+msgid "An llms.txt served by another plugin, or by the web server without a file in the site folder."
+msgstr ""
+
+#: admin/Pagina.php:98
+msgid "Check"
+msgstr ""
+
+#: admin/Pagina.php:83
+msgid "Check the address"
+msgstr ""
+
+#: admin/Pagina.php:64
+msgid "Error"
+msgstr ""
+
+#: dominio/Prodotto.php:135
+msgid "Every page the plugin has not read."
+msgstr ""
+
+#: dominio/Prodotto.php:184
+msgid "Every structured data block on this page can be read."
+msgstr ""
+
+#: admin/Pagina.php:69
+msgid "Kat3x SEO Coherence"
+msgstr ""
+
+#: admin/Pagina.php:96
+msgid "Last page read: %1$s, at %2$s UTC."
+msgstr ""
+
+#: admin/Pagina.php:105
+msgid "Limits"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: dominio/Prodotto.php:190
+msgid "No item of the structured data is repeated in separate blocks."
+msgstr ""
+
+#: admin/Pagina.php:58
+msgid "No problem seen"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: admin/Pagina.php:67
+msgid "None"
+msgstr ""
+
+#: admin/Pagina.php:61
+msgid "Not applicable"
+msgstr ""
+
+#: admin/Pagina.php:60
+msgid "Not seen"
+msgstr ""
+
+#: dominio/Prodotto.php:132
+msgid "Not seen yet: open a page of your site from this screen so that the plugin can read it."
+msgstr ""
+
+#: dominio/Prodotto.php:209
+msgid "Not seen: %d item of the frequently asked questions in the structured data could not be read (a reference that leads to no question on this page, an empty question or an item of another type). This does not mean that there are no questions."
+msgid_plural "Not seen: %d items of the frequently asked questions in the structured data could not be read (a reference that leads to no question on this page, an empty question or an item of another type). This does not mean that there are no questions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dominio/Prodotto.php:133
+msgid "Not seen: the last page read was too large to be read whole."
+msgstr ""
+
+#: dominio/Prodotto.php:105
+msgid "Not seen: this site lives in a sub-folder of its domain. Search engines read only the robots.txt at the root of the domain, and this plugin does not read it, because it does not connect to the internet."
+msgstr ""
+
+#: admin/Pagina.php:66
+msgid "Note"
+msgstr ""
+
+#: dominio/Prodotto.php:143
+msgid "One page at a time, opened by an administrator from this screen."
+msgstr ""
+
+#: admin/Pagina.php:72
+msgid "Open one of these pages. The plugin reads it while WordPress sends it to you, then come back to this screen."
+msgstr ""
+
+#: admin/Pagina.php:80
+msgid "Or write the address of a page of this site:"
+msgstr ""
+
+#: dominio/Prodotto.php:194
+msgid "Questions built by the browser after the page loads; text hidden by the style sheet."
+msgstr ""
+
+#: admin/Pagina.php:71
+msgid "Read a page"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the SEO coherence report"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read the sources of the last reading"
+msgstr ""
+
+#: kat3x-seo-coherence.php:74
+msgid "Read-only coherence checks of what the site publishes."
+msgstr ""
+
+#: admin/Pagina.php:93
+msgid "Report"
+msgstr ""
+
+#: admin/Pagina.php:99
+msgid "Result"
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Returns the five coherence checks of the last page read on this site (robots.txt, llms.txt, main address, structured data, visible questions), each with result, severity, count and what it cannot see. Changes nothing."
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Returns when and how the last page was read, and where robots.txt and llms.txt come from on this site, without reading any page again."
+msgstr ""
+
+#: dominio/Prodotto.php:103
+msgid "Rules that the web server answers before WordPress, without a file in the site folder."
+msgstr ""
+
+#: dominio/Prodotto.php:146
+msgid "SEO plugins are not recognised by name in this version: the report says what the page prints, whoever prints it."
+msgstr ""
+
+#: admin/Pagina.php:99
+msgid "Severity"
+msgstr ""
+
+#: dominio/Prodotto.php:176
+msgid "Structured data added by the browser after the page loads."
+msgstr ""
+
+#: dominio/Prodotto.php:215
+msgid "The %d question in the structured data is also in the page text."
+msgid_plural "The %d questions in the structured data are also in the page text."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/Pagina.php:91
+msgid "The form has expired. Write the address again."
+msgstr ""
+
+#: dominio/Prodotto.php:123
+msgid "The llms.txt file has two sources: a file in the site folder and Kat3x Store GEO. Keep only one."
+msgstr ""
+
+#: dominio/Prodotto.php:120
+msgid "The llms.txt file is a file in the site folder."
+msgstr ""
+
+#: dominio/Prodotto.php:121
+msgid "The llms.txt file is a file in the site folder. This site lives in a sub-folder of its domain, so the file is not at the root of the domain: some readers may look for it only there."
+msgstr ""
+
+#: dominio/Prodotto.php:122
+msgid "The llms.txt file is served by Kat3x Store GEO."
+msgstr ""
+
+#: dominio/Prodotto.php:171
+msgid "The main address of this page points to another page. If you did not choose this, check the settings of your SEO plugin."
+msgstr ""
+
+#: dominio/Prodotto.php:173
+msgid "The main address points to this same page."
+msgstr ""
+
+#: dominio/Prodotto.php:144
+msgid "The page read is the one a logged-in administrator receives, without the toolbar; an anonymous visitor can receive a different page."
+msgstr ""
+
+#: dominio/Prodotto.php:107
+msgid "The robots.txt file asks every search engine not to read any page of the site. Remove the line that blocks everything, or turn visibility back on in Settings > Reading."
+msgstr ""
+
+#: dominio/Prodotto.php:110
+msgid "The robots.txt file does not block the whole site and names a sitemap."
+msgstr ""
+
+#: dominio/Prodotto.php:111
+msgid "The robots.txt file does not block the whole site. It names no sitemap."
+msgstr ""
+
+#: dominio/Prodotto.php:169
+msgid "There is no main address to compare with this page."
+msgstr ""
+
+#: admin/Pagina.php:89
+msgid "This address is not a page of this site. The plugin reads only pages of this site, with the same address at the start."
+msgstr ""
+
+#: admin/Pagina.php:86
+msgid "This address is on your site. Open it with this link; the plugin reads it while WordPress sends it to you:"
+msgstr ""
+
+#: dominio/Prodotto.php:161
+msgid "This page declares %d different main addresses. A reader cannot tell which one to keep. Let only one plugin print the main address."
+msgstr ""
+
+#: dominio/Prodotto.php:211
+msgid "This page declares no frequently asked questions in its structured data."
+msgstr ""
+
+#: dominio/Prodotto.php:158
+msgid "This page declares no main address (canonical). Usually the theme or an SEO plugin prints one."
+msgstr ""
+
+#: dominio/Prodotto.php:166
+msgid "This page declares one main address."
+msgstr ""
+
+#: dominio/Prodotto.php:188
+msgid "This page describes the same thing in separate blocks: %s. This usually happens when two plugins do the same job. Turn off structured data in one of them."
+msgstr ""
+
+#: dominio/Prodotto.php:178 dominio/Prodotto.php:179
+msgid "This page has no structured data blocks."
+msgstr ""
+
+#: dominio/Prodotto.php:164
+msgid "This page prints the same main address %d times. It is usually two plugins doing the same job."
+msgstr ""
+
+#: dominio/Prodotto.php:40
+msgid "This reading accepts no input."
+msgstr ""
+
+#: dominio/Prodotto.php:148
+msgid "This report says what we read on your site. It does not say how search engines or assistants will use it."
+msgstr ""
+
+#: admin/Pagina.php:70
+msgid "This screen reads what your site publishes for search engines and assistants, and tells you where it contradicts itself. It changes nothing on your site."
+msgstr ""
+
+#: admin/Pagina.php:59
+msgid "To check"
+msgstr ""
+
+#: admin/Pagina.php:65
+msgid "Warning"
+msgstr ""
+
+#: dominio/Prodotto.php:116
+msgid "We found no llms.txt: no file in the site folder and Kat3x Store GEO does not serve one. This is only information."
+msgstr ""
+
+#: dominio/Prodotto.php:145
+msgid "What the web server or a CDN changes after WordPress is not seen. A page served from a cache without PHP is not read."
+msgstr ""
+
+#: admin/Pagina.php:100
+msgid "What this check cannot see"
+msgstr ""
+
+#: admin/Pagina.php:100
+msgid "What we read"
+msgstr ""
+
+#: dominio/Prodotto.php:169 dominio/Prodotto.php:171 dominio/Prodotto.php:173
+msgid "Whether a different main address was chosen on purpose."
+msgstr ""
+
+#: dominio/Prodotto.php:188 dominio/Prodotto.php:190
+msgid "Whether two items with different identifiers are the same thing."
+msgstr ""
+
+#: dominio/Prodotto.php:39
+msgid "You do not have permission to read this report."
+msgstr ""
+

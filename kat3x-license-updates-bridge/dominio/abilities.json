@@ -1,0 +1,1690 @@
+{
+  "schema": "kat3x.abilities/0.1",
+  "product": "kat3x-license-updates-bridge",
+  "abilities": [
+    {
+      "name": "kat3x-license-updates-bridge/license-status",
+      "title": "Read purchased license rights",
+      "description": "Reads the signed-in customer account rights for one purchased product, including expiry, revocation and the selected project revision. The current order remains the authority.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "license_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "project_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "revision_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "product_ref"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "enum": [
+              "license.status"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "enum": [
+              "0.2.0"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "NEGATO",
+              "NON_VERIFICABILE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^woocommerce:.*;bridge:0\\.1\\.0$"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "UNKNOWN"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "attivo",
+                      "scaduto",
+                      "revocato"
+                    ]
+                  },
+                  "entitlement_ref": {
+                    "type": "string",
+                    "pattern": "^ent_[0-9a-f]{24}$"
+                  },
+                  "diritti": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "prodotto": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "attivo": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "attivo"
+                        ]
+                      },
+                      "artefatto_studio": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "chiave": {
+                            "type": "string"
+                          },
+                          "attivo": {
+                            "type": "boolean"
+                          },
+                          "gia_scaricati": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "chiave",
+                          "attivo",
+                          "gia_scaricati"
+                        ]
+                      },
+                      "anteprima_proponente": {
+                        "type": "null"
+                      },
+                      "motivo_assenti": {
+                        "type": "string",
+                        "enum": [
+                          "non_misurati_in_0_1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "prodotto",
+                      "artefatto_studio",
+                      "anteprima_proponente",
+                      "motivo_assenti"
+                    ]
+                  },
+                  "scadenza": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                  }
+                },
+                "required": [
+                  "stato",
+                  "entitlement_ref",
+                  "diritti",
+                  "scadenza"
+                ]
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "VALIDATION_FAILED",
+              "ACCESS_DENIED",
+              "SOURCE_UNAVAILABLE"
+            ]
+          }
+        },
+        "required": [
+          "capability_id",
+          "version",
+          "status",
+          "observed_at",
+          "source_revision",
+          "freshness",
+          "data",
+          "error"
+        ],
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "VALIDATION_FAILED",
+                  "ACCESS_DENIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_VERIFICABILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_UNAVAILABLE"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "attivo",
+                      "scaduto",
+                      "revocato"
+                    ]
+                  },
+                  "entitlement_ref": {
+                    "type": "string",
+                    "pattern": "^ent_[0-9a-f]{24}$"
+                  },
+                  "diritti": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "prodotto": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "attivo": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "attivo"
+                        ]
+                      },
+                      "artefatto_studio": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "chiave": {
+                            "type": "string"
+                          },
+                          "attivo": {
+                            "type": "boolean"
+                          },
+                          "gia_scaricati": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "chiave",
+                          "attivo",
+                          "gia_scaricati"
+                        ]
+                      },
+                      "anteprima_proponente": {
+                        "type": "null"
+                      },
+                      "motivo_assenti": {
+                        "type": "string",
+                        "enum": [
+                          "non_misurati_in_0_1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "prodotto",
+                      "artefatto_studio",
+                      "anteprima_proponente",
+                      "motivo_assenti"
+                    ]
+                  },
+                  "scadenza": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                  }
+                },
+                "required": [
+                  "stato",
+                  "entitlement_ref",
+                  "diritti",
+                  "scadenza"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "access_denied",
+        "source_unavailable"
+      ],
+      "bench_cases": [
+        "S08-C03",
+        "S08-C14",
+        "S08-C21",
+        "S08-C24",
+        "S08-C27",
+        "S08-C29",
+        "S08-C31",
+        "S08-C33",
+        "S08-C37",
+        "S08-C38"
+      ]
+    },
+    {
+      "name": "kat3x-license-updates-bridge/downloads-available",
+      "title": "List available purchased downloads",
+      "description": "Lists the currently published download for a purchased product when the account right is active and the archive bytes match the recorded digest. An unavailable download returns an empty list.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "release_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "site_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "product_ref"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "enum": [
+              "downloads.available"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "enum": [
+              "0.1.0"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "NEGATO",
+              "NON_VERIFICABILE",
+              "NON_DISPONIBILE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^woocommerce:.*;bridge:0\\.1\\.0$"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "UNKNOWN"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "scaduto",
+                      "revocato"
+                    ]
+                  }
+                },
+                "required": [
+                  "stato"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "array",
+                    "maxItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "release": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "compatibilita": {
+                          "type": [
+                            "object",
+                            "array",
+                            "null"
+                          ],
+                          "additionalProperties": true,
+                          "items": {
+                            "type": [
+                              "object",
+                              "array",
+                              "string",
+                              "number",
+                              "integer",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "disponibilita": {
+                          "type": "string",
+                          "enum": [
+                            "disponibile"
+                          ]
+                        },
+                        "percorso": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "release",
+                        "sha256",
+                        "compatibilita",
+                        "disponibilita",
+                        "percorso"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "release"
+                ]
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "VALIDATION_FAILED",
+              "ACCESS_DENIED",
+              "SOURCE_UNAVAILABLE",
+              "RELEASE_UNVERIFIED"
+            ]
+          }
+        },
+        "required": [
+          "capability_id",
+          "version",
+          "status",
+          "observed_at",
+          "source_revision",
+          "freshness",
+          "data",
+          "error"
+        ],
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "VALIDATION_FAILED",
+                  "ACCESS_DENIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_VERIFICABILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_UNAVAILABLE"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "scaduto",
+                      "revocato"
+                    ]
+                  }
+                },
+                "required": [
+                  "stato"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "ACCESS_DENIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OK"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "release": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "compatibilita": {
+                          "type": [
+                            "object",
+                            "array",
+                            "null"
+                          ],
+                          "additionalProperties": true,
+                          "items": {
+                            "type": [
+                              "object",
+                              "array",
+                              "string",
+                              "number",
+                              "integer",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "disponibilita": {
+                          "type": "string",
+                          "enum": [
+                            "disponibile"
+                          ]
+                        },
+                        "percorso": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "release",
+                        "sha256",
+                        "compatibilita",
+                        "disponibilita",
+                        "percorso"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "release"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_DISPONIBILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "array",
+                    "maxItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "release": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "compatibilita": {
+                          "type": [
+                            "object",
+                            "array",
+                            "null"
+                          ],
+                          "additionalProperties": true,
+                          "items": {
+                            "type": [
+                              "object",
+                              "array",
+                              "string",
+                              "number",
+                              "integer",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "disponibilita": {
+                          "type": "string",
+                          "enum": [
+                            "disponibile"
+                          ]
+                        },
+                        "percorso": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "release",
+                        "sha256",
+                        "compatibilita",
+                        "disponibilita",
+                        "percorso"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "release"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_DISPONIBILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "array",
+                    "maxItems": 0,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "release": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "compatibilita": {
+                          "type": [
+                            "object",
+                            "array",
+                            "null"
+                          ],
+                          "additionalProperties": true,
+                          "items": {
+                            "type": [
+                              "object",
+                              "array",
+                              "string",
+                              "number",
+                              "integer",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "disponibilita": {
+                          "type": "string",
+                          "enum": [
+                            "disponibile"
+                          ]
+                        },
+                        "percorso": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "release",
+                        "sha256",
+                        "compatibilita",
+                        "disponibilita",
+                        "percorso"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "release"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "RELEASE_UNVERIFIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "access_denied",
+        "source_unavailable",
+        "release_unverified"
+      ],
+      "bench_cases": [
+        "S08-C02",
+        "S08-C06",
+        "S08-C07",
+        "S08-C08",
+        "S08-C09",
+        "S08-C10",
+        "S08-C21",
+        "S08-C23",
+        "S08-C24",
+        "S08-C32"
+      ]
+    },
+    {
+      "name": "kat3x-license-updates-bridge/updates-info",
+      "title": "Read updates for a purchased plugin",
+      "description": "Reads the currently published release for a purchased plugin and the selected site, with update availability, compatibility data and the previous release. The site reference does not prove ownership.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "installed_release": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "site_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "product_ref",
+          "installed_release",
+          "site_ref"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "enum": [
+              "updates.info"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "enum": [
+              "0.1.0"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "NEGATO",
+              "NON_VERIFICABILE",
+              "NON_DISPONIBILE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^woocommerce:.*;bridge:0\\.1\\.0$"
+          },
+          "freshness": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "UNKNOWN"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "scaduto",
+                      "revocato"
+                    ]
+                  }
+                },
+                "required": [
+                  "stato"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "site_ref": {
+                    "type": "string"
+                  },
+                  "attivazioni_contate": {
+                    "type": "integer",
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "site_ref",
+                  "attivazioni_contate"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "canale": {
+                    "type": "string",
+                    "enum": [
+                      "wordpress.org"
+                    ]
+                  },
+                  "s08_update": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "site_ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "canale",
+                  "s08_update",
+                  "site_ref"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "aggiornamento_disponibile": {
+                    "type": "boolean"
+                  },
+                  "update_automatico": {
+                    "type": "boolean"
+                  },
+                  "compatibilita": {
+                    "type": [
+                      "object",
+                      "array",
+                      "null"
+                    ],
+                    "additionalProperties": true,
+                    "items": {
+                      "type": [
+                        "object",
+                        "array",
+                        "string",
+                        "number",
+                        "integer",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "guida_release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "precedente": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "recovery_disponibile": {
+                    "type": "boolean"
+                  },
+                  "site_ref": {
+                    "type": "string"
+                  },
+                  "attivazioni_contate": {
+                    "type": "integer",
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "release",
+                  "sha256",
+                  "aggiornamento_disponibile",
+                  "update_automatico",
+                  "compatibilita",
+                  "guida_release",
+                  "precedente",
+                  "recovery_disponibile",
+                  "site_ref",
+                  "attivazioni_contate"
+                ]
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "VALIDATION_FAILED",
+              "ACCESS_DENIED",
+              "SOURCE_UNAVAILABLE",
+              "COMPATIBILITY_UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "capability_id",
+          "version",
+          "status",
+          "observed_at",
+          "source_revision",
+          "freshness",
+          "data",
+          "error"
+        ],
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "VALIDATION_FAILED",
+                  "ACCESS_DENIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_VERIFICABILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nuovo_diritto": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "guida_statica": {
+                    "type": "string",
+                    "enum": [
+                      "servibile"
+                    ]
+                  }
+                },
+                "required": [
+                  "nuovo_diritto",
+                  "guida_statica"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_UNAVAILABLE"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NEGATO"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "stato": {
+                    "type": "string",
+                    "enum": [
+                      "scaduto",
+                      "revocato"
+                    ]
+                  }
+                },
+                "required": [
+                  "stato"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "ACCESS_DENIED"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_DISPONIBILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "site_ref": {
+                    "type": "string"
+                  },
+                  "attivazioni_contate": {
+                    "type": "integer",
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "site_ref",
+                  "attivazioni_contate"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_DISPONIBILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "canale": {
+                    "type": "string",
+                    "enum": [
+                      "wordpress.org"
+                    ]
+                  },
+                  "s08_update": {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  "site_ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "canale",
+                  "s08_update",
+                  "site_ref"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OK"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "aggiornamento_disponibile": {
+                    "type": "boolean"
+                  },
+                  "update_automatico": {
+                    "type": "boolean"
+                  },
+                  "compatibilita": {
+                    "type": [
+                      "object",
+                      "array",
+                      "null"
+                    ],
+                    "additionalProperties": true,
+                    "items": {
+                      "type": [
+                        "object",
+                        "array",
+                        "string",
+                        "number",
+                        "integer",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "guida_release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "precedente": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "recovery_disponibile": {
+                    "type": "boolean"
+                  },
+                  "site_ref": {
+                    "type": "string"
+                  },
+                  "attivazioni_contate": {
+                    "type": "integer",
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "release",
+                  "sha256",
+                  "aggiornamento_disponibile",
+                  "update_automatico",
+                  "compatibilita",
+                  "guida_release",
+                  "precedente",
+                  "recovery_disponibile",
+                  "site_ref",
+                  "attivazioni_contate"
+                ]
+              },
+              "error": {
+                "type": "null"
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NON_VERIFICABILE"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "release": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "aggiornamento_disponibile": {
+                    "type": "boolean"
+                  },
+                  "update_automatico": {
+                    "type": "boolean"
+                  },
+                  "compatibilita": {
+                    "type": [
+                      "object",
+                      "array",
+                      "null"
+                    ],
+                    "additionalProperties": true,
+                    "items": {
+                      "type": [
+                        "object",
+                        "array",
+                        "string",
+                        "number",
+                        "integer",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "guida_release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "precedente": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "recovery_disponibile": {
+                    "type": "boolean"
+                  },
+                  "site_ref": {
+                    "type": "string"
+                  },
+                  "attivazioni_contate": {
+                    "type": "integer",
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "release",
+                  "sha256",
+                  "aggiornamento_disponibile",
+                  "update_automatico",
+                  "compatibilita",
+                  "guida_release",
+                  "precedente",
+                  "recovery_disponibile",
+                  "site_ref",
+                  "attivazioni_contate"
+                ]
+              },
+              "error": {
+                "type": "string",
+                "enum": [
+                  "COMPATIBILITY_UNKNOWN"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "CURRENT"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "access_denied",
+        "source_unavailable",
+        "compatibility_unknown"
+      ],
+      "bench_cases": [
+        "S08-C07",
+        "S08-C11",
+        "S08-C13",
+        "S08-C16",
+        "S08-C17",
+        "S08-C18",
+        "S08-C21",
+        "S08-C24",
+        "S08-C30",
+        "S08-C32",
+        "S08-C34"
+      ]
+    }
+  ]
+}

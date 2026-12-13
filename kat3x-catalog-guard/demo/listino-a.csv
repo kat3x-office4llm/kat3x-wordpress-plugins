@@ -1,0 +1,21 @@
+SKU,Name,Regular price,Stock,Published
+DEMO-001,"Caffè in grani 1 kg",18.90,40,1
+DEMO-002,"Caffè macinato 250 g",5.40,120,1
+DEMO-003,"Tazzina in porcellana",4.20,300,1
+DEMO-004,"Moka 3 tazze",24.00,25,1
+DEMO-005,"Moka 6 tazze",29.50,18,1
+DEMO-006,"Filtri carta (100 pz)",2.10,500,1
+DEMO-007,"Macinacaffè manuale",39.00,12,1
+DEMO-008,"Bollitore 1 l",32.00,9,1
+DEMO-009,"Tè verde 100 g",6.80,60,1
+DEMO-010,"Tisana camomilla 20 bustine",3.10,80,1
+DEMO-011,"Zucchero di canna 500 g",2.40,150,1
+DEMO-012,"Cucchiaini (6 pz)",7.90,45,1
+DEMO-013,"Vassoio in legno",15.00,20,1
+DEMO-014,"Barattolo ermetico",9.90,35,1
+DEMO-015,"Cialde compostabili (50)",12.50,70,1
+DEMO-016,"Capsule intenso (30)",9.00,90,1
+DEMO-017,"Latte in polvere 400 g",4.60,0,1
+DEMO-018,"Biscotti al burro 300 g",3.80,55,1
+DEMO-019,"Cioccolata calda 10 buste",5.90,40,1
+DEMO-020,"Macchina espresso professionale",1045.00,3,1

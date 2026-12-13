@@ -1,0 +1,184 @@
+{
+  "esclusi": [
+    "DISTINTA.json",
+    "fabbrica.json"
+  ],
+  "files": [
+    {
+      "bytes": 2625,
+      "path": "admin/Pagina.php",
+      "sha256": "58cba4c9cf71c76f70362837d6ec51afbc803e26f1721d3ebabd91dedeaab99e"
+    },
+    {
+      "bytes": 1699,
+      "path": "docs/de.md",
+      "sha256": "ed3c7081786b0cf0b00587a3e8769734d265c0339539bb94ebfa922f1cc7dcf3"
+    },
+    {
+      "bytes": 1582,
+      "path": "docs/en.md",
+      "sha256": "ad82f2ba30eae861fd1a52c72785e94920864ed699b32a5dffbd7eb3527650e9"
+    },
+    {
+      "bytes": 1641,
+      "path": "docs/es.md",
+      "sha256": "9c3a396c70862b00baa36a83fd4a9d584c20a4272c22ff5805f49abe5f505fc0"
+    },
+    {
+      "bytes": 1710,
+      "path": "docs/fr.md",
+      "sha256": "b381474c85911dc977abebbac45e4be5f4502c36bba0b5f8117a7808e30e85bf"
+    },
+    {
+      "bytes": 1612,
+      "path": "docs/it.md",
+      "sha256": "45f34a657c807bcbd8796e0943b92685a52f72688d6aabe4228c9c893c8f41b3"
+    },
+    {
+      "bytes": 3570,
+      "path": "docs/reference.md",
+      "sha256": "820fd16f578b8b03f413678c8f241505efd0ea1f2136ba7d21cbbb96d659be5d"
+    },
+    {
+      "bytes": 1315,
+      "path": "dominio/Busta.php",
+      "sha256": "f2029ca33e9cb92dcd666503474c54d635b507649f92f6bec9f05dab5be9469a"
+    },
+    {
+      "bytes": 8397,
+      "path": "dominio/Fonti.php",
+      "sha256": "75e61a8dcec36e8adb4a9522de6db2a85178f10f313c4f099a975b3afbf1ca5b"
+    },
+    {
+      "bytes": 1587,
+      "path": "dominio/Lingue.php",
+      "sha256": "16edaa681eb4f9febd61368d133cf0778f8ffc29a37e76297e4bbc59ca60391e"
+    },
+    {
+      "bytes": 2314,
+      "path": "dominio/Prepara.php",
+      "sha256": "ea106a6a38da20541a531909e879baee164a03f35d6fe939694259ca7fa99d6b"
+    },
+    {
+      "bytes": 5291,
+      "path": "dominio/Prodotto.php",
+      "sha256": "57982618ea4a042ebb6590ee8d74ee84bb673cb9de69554242402f84e259b651"
+    },
+    {
+      "bytes": 1920,
+      "path": "dominio/Proprie.php",
+      "sha256": "958e54f938960843c066a3ecaf8144dde65dbade7448e20c1c50fafb51700ae5"
+    },
+    {
+      "bytes": 4667,
+      "path": "dominio/Registrazione.php",
+      "sha256": "abf027ce2e40f58d3795593aab5ba9d369d5a334fc19e9147c5b5ac8d15cf4e1"
+    },
+    {
+      "bytes": 4608,
+      "path": "dominio/Registro.php",
+      "sha256": "0b198072e39169b8b747624a56c7a4c5749946ce10c3a443c5684a03628b93ea"
+    },
+    {
+      "bytes": 842,
+      "path": "dominio/Richiesta.php",
+      "sha256": "aa72797ccc80e8094102569a51a891713994ee48fc71a53dd8db761ec8053c53"
+    },
+    {
+      "bytes": 6465,
+      "path": "dominio/Trova.php",
+      "sha256": "7c40d4d886b3d4adfc071facfff074fb129260c13223e8c320b424e3c9fe3f39"
+    },
+    {
+      "bytes": 2138,
+      "path": "dominio/Varianti.php",
+      "sha256": "deee2ce1f38830429c781a7c940350442e21078ab22118b8f29f8254781fc776"
+    },
+    {
+      "bytes": 18545,
+      "path": "dominio/abilities.generato.php",
+      "sha256": "d29f1e6f0e47aaaa33b37eb0df7e85c606f8a97d213a04ca1c178e80469e50c5"
+    },
+    {
+      "bytes": 32771,
+      "path": "dominio/abilities.json",
+      "sha256": "02df605bb297cf376059cf9621dfebef329164b45292e32e646dd19684950110"
+    },
+    {
+      "bytes": 7571,
+      "path": "kat3x-localization-requests.php",
+      "sha256": "673cf1253f977dcf59f18eb08c0505fbc5dc0eee60f0385430c3802cf8542df7"
+    },
+    {
+      "bytes": 4010,
+      "path": "languages/kat3x-localization-requests.pot",
+      "sha256": "2e198a3c1ce9acc25654a6d9dc7a1aecc97457aba48f3cea3b24dbddc98f3cd7"
+    },
+    {
+      "bytes": 4406,
+      "path": "readme.txt",
+      "sha256": "a79704c516e9bd059dc84404d0caf0d60ba7facf02dabb66e4a2c14aa793e6f0"
+    },
+    {
+      "bytes": 13676,
+      "path": "scheletro/src/Abilities.php",
+      "sha256": "d1c556800205d9e603f5ad3fc6a8c37878331cc0ef7e1624c4d127af88da85ef"
+    },
+    {
+      "bytes": 1021,
+      "path": "scheletro/src/Aiuto.php",
+      "sha256": "950357908a8c6dc8badeafc7befb8cd46e35a3d4277b0b68fe80cb2e9364a42f"
+    },
+    {
+      "bytes": 1631,
+      "path": "scheletro/src/Canonico.php",
+      "sha256": "cb632fc22df4e8af92e122df945ff1480f2bbebe5a4d0d9e7af8f3050f3ca92d"
+    },
+    {
+      "bytes": 9673,
+      "path": "scheletro/src/Chiavi.php",
+      "sha256": "45063a57eebd7cc0b89552f81c32b3af3046c1b4e775e16c09de080c6b85a1cd"
+    },
+    {
+      "bytes": 26418,
+      "path": "scheletro/src/Fabbrica.php",
+      "sha256": "ffa4de5390d10595455b0c0784d24402dae7527f0602018a4ffbb8773f015dbf"
+    },
+    {
+      "bytes": 4676,
+      "path": "scheletro/src/Firma.php",
+      "sha256": "f0fa5d0ceeb466d54fff32125aa4277329e15991bb25634a5fb05372fc3799bf"
+    },
+    {
+      "bytes": 4346,
+      "path": "scheletro/src/Letture.php",
+      "sha256": "3dabb4c7ffcf32718c4506c34b4ef87dd8815f22e6818eff7c505874d6dfd8e7"
+    },
+    {
+      "bytes": 12390,
+      "path": "scheletro/src/Nodo.php",
+      "sha256": "87f0ad0790d54745f0bd1e6e92ccc4c7f47964f0227545e254e80ee6780cd9d0"
+    },
+    {
+      "bytes": 982,
+      "path": "scheletro/src/Piano.php",
+      "sha256": "7272b995c0a333633ad8a54b5ea4a62869814b878b39037adbea1c2d0c600784"
+    },
+    {
+      "bytes": 7463,
+      "path": "scheletro/src/Ricevuta.php",
+      "sha256": "a2f8922bc33c39687d1e215c30713d7ee36ae273071c9a0fcc02f87852036f67"
+    },
+    {
+      "bytes": 5873,
+      "path": "scheletro/src/Stato.php",
+      "sha256": "744118b04a5fb9add8c0c7be3b9b4902fa97c439095f1d2d06fab6d0350c9f7c"
+    },
+    {
+      "bytes": 636,
+      "path": "scheletro/src/Testo.php",
+      "sha256": "89cfc2ce4e0f3e5514d48672a47be344931849d10f351de542281f87997f8979"
+    }
+  ],
+  "schema": "distinta/1"
+}

@@ -1,0 +1,107 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-requests-board 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/abilities.generato.php:19
+msgid "Compare a need with the catalogue"
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "For a need described in words, returns the store products that seem to cover it and the open published requests that look the same, with a suggestion to use a product or to support an existing request. When the catalogue picture is missing the comparison is marked as not verifiable."
+msgstr ""
+
+#: admin/Pagina.php:20
+msgid "Kat3x Requests Board"
+msgstr ""
+
+#: dominio/abilities.generato.php:25
+msgid "List my own requests"
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Lists the plugin requests of the store that a moderator has published, newest first, with title, public state, registration date and verified votes. Optional text and state filters and paging. Requests waiting for moderation or hidden never appear."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "No list of requests is given to this plugin yet, so the board is empty."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/abilities.generato.php:37
+msgid "Prepare a forum answer (off)"
+msgstr ""
+
+#: kat3x-requests-board.php:82
+msgid "Public board of moderated plugin requests of the store."
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read one published request"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: admin/Pagina.php:27
+msgid "Requests in the list: %1$d. Published: %2$d."
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Returns the page of one published request: moderated summary, public state with its dated history, the alias of who proposed it when consented, and the existing receipts it cites. A request that is unpublished, hidden or unknown gets the same not found answer."
+msgstr ""
+
+#: dominio/abilities.generato.php:26
+msgid "Returns the requests registered by the logged-in account that calls, also those still waiting for moderation, with public state, moderation, the consented alias and the state of the free preview right given by the licence part of the store. Never a request of another account."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Search published requests"
+msgstr ""
+
+#: dominio/abilities.generato.php:31
+msgid "Send a new request (off)"
+msgstr ""
+
+#: admin/Pagina.php:29
+msgid "Sending new requests and preparing answers for forums are off in this release."
+msgstr ""
+
+#: kat3x-requests-board.php:89
+msgid "The request has a field or a value that is not accepted."
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "Visitors can search and read the published requests. Logged-in customers can compare a need with your catalogue and see their own requests."
+msgstr ""
+
+#: dominio/abilities.generato.php:38
+msgid "Would prepare, for a store manager only, a draft answer to a public forum question pointing to an existing product or to an open request. Turned off in this release because it needs knowledge this site never connects to; it always answers that it is not enabled and stores no draft."
+msgstr ""
+
+#: dominio/abilities.generato.php:32
+msgid "Would register a new plugin request of a customer with consent, without any purchase. Turned off in this release and open only to administrators until the skeleton supports writes by customers; it always answers that it is not enabled and never stores, publishes or sends anything."
+msgstr ""
+
+#: admin/Pagina.php:17
+msgid "You are not allowed to see this page."
+msgstr ""
+

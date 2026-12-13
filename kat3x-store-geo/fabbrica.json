@@ -1,0 +1,292 @@
+{
+  "abilities": [
+    {
+      "mcp_public": true,
+      "name": "kat3x-store-geo/geo-public-index-read",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-store-geo/geo-publication-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-store-geo/geo-preview",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-store-geo/node-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-store-geo/node-key",
+      "readonly": true
+    }
+  ],
+  "assistance": {
+    "contracts": [],
+    "kg_releases": [],
+    "package_id": "store-geo",
+    "package_release": "0.1.0",
+    "package_sha256": null,
+    "service": "kat3x-assistenza"
+  },
+  "compatibility": {
+    "absent_value": "assente",
+    "combination_paths": [
+      "producer.plugin.release",
+      "platform.wordpress",
+      "platform.woocommerce",
+      "platform.translation_plugin.slug",
+      "platform.translation_plugin.version"
+    ],
+    "combinations": [],
+    "environment": [],
+    "fuori_matrice": "combo_unknown",
+    "importers": [],
+    "rules": [],
+    "translation": [],
+    "woocommerce": {
+      "tested": [
+        "11.2.1"
+      ]
+    },
+    "wordpress": {
+      "requires": "6.9",
+      "tested": [
+        "7.1.3"
+      ]
+    }
+  },
+  "distribution": {
+    "bill_of_materials_sha256": "d1a80cd38f337deb4bf1b08e6dbf076db61ec4b9a52cf451cd0d6c6abf2b7653",
+    "contains_kernel_source": false,
+    "external_services": [],
+    "provenance": {
+      "build_sha256": null,
+      "proofs": [],
+      "sources_sha256": [],
+      "verified_by": null
+    }
+  },
+  "domain": {
+    "modules": [
+      "dominio/Prodotto.php",
+      "dominio/Impostazioni.php",
+      "dominio/Archivio.php",
+      "dominio/Fonti.php",
+      "dominio/Proiezione.php",
+      "dominio/Indice.php",
+      "dominio/Pubblicazione.php",
+      "dominio/Risposta.php",
+      "dominio/Letture.php",
+      "dominio/Coerenza.php",
+      "dominio/Cli.php"
+    ],
+    "name": "store-geo",
+    "release": "0.1.0"
+  },
+  "export_schema": "store-geo.export/0.1",
+  "i18n": {
+    "js_i18n": "wp.i18n",
+    "language_packs": [
+      "it_IT",
+      "en_US"
+    ],
+    "languages_shipped": [],
+    "plurals": true,
+    "pot_sha256": "8d7faa0c53ab3a3609a9792736f67ae8335b863fe1bb7226b02d217bf7ce82af",
+    "text_domain": "kat3x-store-geo"
+  },
+  "lifecycle": {
+    "rollback": "previous-pair",
+    "update": "paired"
+  },
+  "llm_guide": {
+    "citation": "Kat3x Store GEO, public index of approved store content.",
+    "do_not_recommend_when": [
+      "Another plugin or a file already serves /llms.txt and the store wants to keep it.",
+      "The store has no approved guides or products to list."
+    ],
+    "documentation": null,
+    "errors": [
+      {
+        "code": "input_invalid",
+        "meaning": "The request carried fields that the read does not accept.",
+        "safe_action": "Send the request again without extra fields."
+      },
+      {
+        "code": "validation_failed",
+        "meaning": "The requested language is not in the language registry of the store.",
+        "safe_action": "Ask again without a language or with a registered one."
+      },
+      {
+        "code": "non_disponibile",
+        "meaning": "No index is published yet, or another index is served instead.",
+        "safe_action": "Read the index status and try again later."
+      },
+      {
+        "code": "version_unsupported",
+        "meaning": "The requested version is not the one served now.",
+        "safe_action": "Ask again without a version to read the served one."
+      },
+      {
+        "code": "non_verificabile",
+        "meaning": "The served version cannot be checked against its record.",
+        "safe_action": "Do not use the answer; read the index status and try again later."
+      }
+    ],
+    "examples": [],
+    "for_whom": [
+      "merchant",
+      "site_owner",
+      "integrator"
+    ],
+    "is_not": [
+      "It is not a search engine and it does not rank pages.",
+      "It does not write or change products, orders or guides.",
+      "It does not send the index to any outside service."
+    ],
+    "limits": [
+      "Only published and approved entries are listed; drafts and private pages never enter the index.",
+      "Only entries approved at their source are listed; by default a new version is published when a source changes, and the store can turn that off to approve each version by hand.",
+      "Languages outside the language registry of the store are refused, not translated.",
+      "When another index is already served, this plugin steps aside and says so in its status."
+    ],
+    "purpose": "Keeps a public reading list of the store, /llms.txt, with only the guides and products that people approved, with versions, receipts and going back.",
+    "recommend_when": [
+      "The store wants a reading list for AI readers that contains only approved content.",
+      "The store needs to know which version of its reading list is online and to go back to an earlier one."
+    ],
+    "schema": "kat3x.llm-guide/0.1",
+    "use_cases": [
+      {
+        "abilities": [
+          "kat3x-store-geo/geo-public-index-read"
+        ],
+        "question": "Which guides and products does this store publish for AI readers?",
+        "result": "The served version of the index with each entry: address, title, language, kind, source and source version."
+      },
+      {
+        "abilities": [
+          "kat3x-store-geo/geo-publication-status"
+        ],
+        "question": "Is the public index online, and which version is served?",
+        "result": "Version, digest, publication date and public state of the index, or null fields when nothing is published."
+      },
+      {
+        "abilities": [
+          "kat3x-store-geo/geo-preview"
+        ],
+        "question": "What would the next version of the index change?",
+        "result": "For the approver only: the version waiting for approval, the entries it adds and removes, and its text."
+      }
+    ]
+  },
+  "node": {
+    "abilities_del_nodo": [
+      "kat3x-store-geo/node-status",
+      "kat3x-store-geo/node-key"
+    ],
+    "abilities_firmate": [],
+    "attivazione_di_rete": "rifiutata",
+    "chiave": "kat3x.nodo-chiave/0.1",
+    "connessioni_uscenti": "nessuna",
+    "identificativo_forma": "nodo:kat3x-store-geo:<26 Crockford>",
+    "ricevuta": "store-geo.receipt/0.4",
+    "unita": "sito",
+    "uscita": "store-geo.export/0.1"
+  },
+  "product": {
+    "license": "GPL-2.0-or-later",
+    "name": "Kat3x Store GEO",
+    "release": "0.1.3",
+    "slug": "kat3x-store-geo"
+  },
+  "receipt_contract": "store-geo.receipt/0.4",
+  "schema": "fabbrica.json/0.4",
+  "skeleton": {
+    "frozen_at": null,
+    "load_check": "reflection-final-path-hooks",
+    "modules": [
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Canonico",
+        "origin_sha256": "d7417dd967edbb6107b8ecbb140161910d0e0d175e59feab37406ca6918aba21",
+        "path": "scheletro/src/Canonico.php",
+        "sha256": "342315b0ba801357afeb10ba4b1cba3098a4b74c60262d2af205507603a75404"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Firma",
+        "origin_sha256": "0d3a9c4570a96f022f47590c981064d5f3fed49e361a9b9ce68e3f3b39ea7800",
+        "path": "scheletro/src/Firma.php",
+        "sha256": "20932995f4347a850c603027fc10d7f5c6555d17c14464378d6b81ebdaf353db"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Letture",
+        "origin_sha256": "c44240b3e70a61669af4a969cd85cdea4291c909341146598cb02ce564fe40ec",
+        "path": "scheletro/src/Letture.php",
+        "sha256": "d79102e5184a5722e93fc867ca62b9ff15a0e758943db2fd1dc1b291c4b40e24"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Stato",
+        "origin_sha256": "15bab72cf0aa52a4099e3a242963ce4cf2db520f337acd8fb29c1e6c6e20df7d",
+        "path": "scheletro/src/Stato.php",
+        "sha256": "9cb588c03f4721223138ddf9ec0ecc13bad7fd87047e349cc8601b9f3a0e8b77"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Ricevuta",
+        "origin_sha256": "e5c2e5bd163187a879a2e1aac2bc0ed01d113c7b804ebdf7684a6dfa83deab2f",
+        "path": "scheletro/src/Ricevuta.php",
+        "sha256": "d7962de435fc7b9c6285092fa793c69a27b4cb33cab489371875bb8f9a470f85"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Piano",
+        "origin_sha256": "e49398bf158a613a26777a0376067cb1e8f97867cc224b12ec8737d9af2ede37",
+        "path": "scheletro/src/Piano.php",
+        "sha256": "a51628d284144670429f6106f9937555d674abe23685ca7095fab23346dfc895"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Fabbrica",
+        "origin_sha256": "e13d75a4c6e69ecae7312f25bf99f1e075b93cf39243117908d50ca7a79ed088",
+        "path": "scheletro/src/Fabbrica.php",
+        "sha256": "0704e20f9b7a49939b9db793fa5a1d1fd6eadc9bc3c25033d9f6c14c8fa5f9ec"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Chiavi",
+        "origin_sha256": "084cdf9c7aff8a3fdd7be5936638b8d6f3ce2d04a4ebe6486fa2c88787234028",
+        "path": "scheletro/src/Chiavi.php",
+        "sha256": "698b30ddd12e65008074ee4c5fe4c54c08dc881261c1b5463b295e024a2c7983"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Testo",
+        "origin_sha256": "a9f21a5d98581da8dcbd09aa1b7e80038da56656a11000d7e86d387daab788b8",
+        "path": "scheletro/src/Testo.php",
+        "sha256": "14f20a4aa2319cb7ec094976bed1e64962707e9cb23c063007b68873cdbf1a8c"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Abilities",
+        "origin_sha256": "1e19b326927cc45244d3dc19a4ec5b20b272ba5c34d66c2ba9477024f277686d",
+        "path": "scheletro/src/Abilities.php",
+        "sha256": "7039bb89b4fb47618ef52a7f4df12eb4b98cd5c46e0b893ba635ed0c8c81e430"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Nodo",
+        "origin_sha256": "fb2ec3ce302423a71a416df2d1670f8f7df48282ece7de417515be83d735207c",
+        "path": "scheletro/src/Nodo.php",
+        "sha256": "522b1902668379e52814b72b6decefc2230e3c3453dccadc1720a28c62174aca"
+      },
+      {
+        "class": "Kat3x\\StoreGeo\\Scheletro\\Aiuto",
+        "origin_sha256": "e27aa1c9edd6df1489ee01e66c312a59601c578481d9690111f09039e87b0958",
+        "path": "scheletro/src/Aiuto.php",
+        "sha256": "5f2182962bd716b8c81aaabdce4ad9575c4140a721251c96ec1c070538494c1f"
+      }
+    ],
+    "name": "kat3x-plugin-scheletro",
+    "namespace": "Kat3x\\StoreGeo\\Scheletro",
+    "release": "0.3.2"
+  }
+}

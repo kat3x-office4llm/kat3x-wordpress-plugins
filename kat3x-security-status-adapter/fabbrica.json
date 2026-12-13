@@ -1,0 +1,307 @@
+{
+  "abilities": [
+    {
+      "mcp_public": false,
+      "name": "kat3x-security-status-adapter/security-health",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-security-status-adapter/alerts-summary",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-security-status-adapter/recommendations",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-security-status-adapter/node-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-security-status-adapter/node-key",
+      "readonly": true
+    }
+  ],
+  "assistance": {
+    "contracts": [],
+    "kg_releases": [],
+    "package_id": "security-status-adapter",
+    "package_release": "0.1.0",
+    "package_sha256": null,
+    "service": "kat3x-assistenza"
+  },
+  "compatibility": {
+    "absent_value": "assente",
+    "combination_paths": [
+      "producer.plugin.release",
+      "platform.wordpress",
+      "platform.woocommerce",
+      "platform.translation_plugin.slug",
+      "platform.translation_plugin.version"
+    ],
+    "combinations": [],
+    "environment": [],
+    "fuori_matrice": "combo_unknown",
+    "importers": [],
+    "rules": [],
+    "translation": [],
+    "woocommerce": {
+      "tested": [
+        "11.2.1"
+      ]
+    },
+    "wordpress": {
+      "requires": "6.9",
+      "tested": [
+        "7.1.3"
+      ]
+    }
+  },
+  "distribution": {
+    "bill_of_materials_sha256": "46f2155018e4a8a307bbbf196c6904251317e71e215ee772677e502c86ee5466",
+    "contains_kernel_source": false,
+    "external_services": [],
+    "provenance": {
+      "build_sha256": null,
+      "proofs": [],
+      "sources_sha256": [],
+      "verified_by": null
+    }
+  },
+  "domain": {
+    "modules": [
+      "dominio/Prodotto.php",
+      "dominio/Registrazione.php",
+      "dominio/Fonti.php",
+      "dominio/Salute.php",
+      "dominio/Avvisi.php",
+      "dominio/Raccomandazioni.php"
+    ],
+    "name": "security-status-adapter",
+    "release": "0.1.0"
+  },
+  "export_schema": "security-status-adapter.export/0.1",
+  "i18n": {
+    "js_i18n": "wp.i18n",
+    "language_packs": [
+      "it_IT",
+      "en_US"
+    ],
+    "languages_shipped": [],
+    "plurals": true,
+    "pot_sha256": "94002bcbcc98c2ea82fa6bf9d82a0c024b3fd9eb3736cf9565d585308d16cf06",
+    "text_domain": "kat3x-security-status-adapter"
+  },
+  "lifecycle": {
+    "rollback": "previous-pair",
+    "update": "paired"
+  },
+  "llm_guide": {
+    "citation": "Kat3x Security Status Adapter: read-only security status, alert counts and human recommendations for WooCommerce site administrators.",
+    "do_not_recommend_when": [
+      "Someone wants to change a security setting, block an address or rotate a key: a person does that in the console.",
+      "The caller is not the site administrator."
+    ],
+    "documentation": null,
+    "errors": [
+      {
+        "code": "input_invalid",
+        "meaning": "A field was unknown or malformed, so the request was refused before any work.",
+        "safe_action": "Send the request again with only the listed fields."
+      },
+      {
+        "code": "non_verificabile",
+        "meaning": "The security component's state or the profile is not connected, or the component is inactive.",
+        "safe_action": "Treat the site as not checked and ask the administrator to open the security console."
+      },
+      {
+        "code": "stale",
+        "meaning": "The security component's state is older than the profile window.",
+        "safe_action": "Treat the answer as old and ask the administrator to check the security console."
+      },
+      {
+        "code": "non_disponibile",
+        "meaning": "The security component's state could not be read.",
+        "safe_action": "Try again later and do not treat the answer as protected."
+      },
+      {
+        "code": "source_unavailable",
+        "meaning": "The reason given with a state that could not be read; the original message is never shown.",
+        "safe_action": "Try again later and do not treat the answer as protected."
+      }
+    ],
+    "examples": [
+      {
+        "ability": "kat3x-security-status-adapter/security-health",
+        "bench_case": "S06-C16",
+        "input": {}
+      },
+      {
+        "ability": "kat3x-security-status-adapter/alerts-summary",
+        "bench_case": "S06-C08",
+        "input": {
+          "finestra": "7d"
+        }
+      },
+      {
+        "ability": "kat3x-security-status-adapter/recommendations",
+        "bench_case": "S06-C07",
+        "input": {}
+      }
+    ],
+    "for_whom": [
+      "merchant",
+      "site_owner",
+      "agency"
+    ],
+    "is_not": [
+      "It is not a firewall, a login protection or a two-step sign-in: the chosen security component does that.",
+      "It never blocks, deletes or changes a setting, a user, a role, a key or a plugin.",
+      "It never returns raw logs, addresses, user names, emails or file paths.",
+      "It does not keep an incident register and sends no notification or event in this release."
+    ],
+    "limits": [
+      "The state comes from the chosen security component through a declared input; without it the status cannot be checked.",
+      "Freshness and thresholds come from a declared profile; without it the status cannot be checked.",
+      "Only the site administrator can read; a shop manager, a customer or a visitor is refused.",
+      "Only counts of alerts are given; the incident register and its notifications are not part of this release.",
+      "Every recommendation needs a person; no acting tool is ever named."
+    ],
+    "purpose": "Gives the administrator of a WooCommerce site a short, read-only security status: whether the site is protected, how many alerts there were and which checks a person should do.",
+    "recommend_when": [
+      "A site administrator wants a quick security status without opening the security component's console.",
+      "A site administrator wants to know which checks to do first."
+    ],
+    "schema": "kat3x.llm-guide/0.1",
+    "use_cases": [
+      {
+        "abilities": [
+          "kat3x-security-status-adapter/security-health"
+        ],
+        "question": "Is my site protected right now?",
+        "result": "An overall state from a closed list with the state of the security component, login protection and two-step sign-in for administrators, or a declared unknown state."
+      },
+      {
+        "abilities": [
+          "kat3x-security-status-adapter/alerts-summary"
+        ],
+        "question": "How many security alerts were there this week?",
+        "result": "Counts by closed category and gravity for the last day, week or month, without any personal or technical detail."
+      },
+      {
+        "abilities": [
+          "kat3x-security-status-adapter/recommendations"
+        ],
+        "question": "What should a person check to make the site safer?",
+        "result": "Codes from a closed list, each with its gravity, a guide reference when one is connected, and always a human action."
+      }
+    ]
+  },
+  "node": {
+    "abilities_del_nodo": [
+      "kat3x-security-status-adapter/node-status",
+      "kat3x-security-status-adapter/node-key"
+    ],
+    "abilities_firmate": [],
+    "attivazione_di_rete": "rifiutata",
+    "chiave": "kat3x.nodo-chiave/0.1",
+    "connessioni_uscenti": "nessuna",
+    "identificativo_forma": "nodo:kat3x-security-status-adapter:<26 Crockford>",
+    "ricevuta": "security-status-adapter.receipt/0.4",
+    "unita": "sito",
+    "uscita": "security-status-adapter.export/0.1"
+  },
+  "product": {
+    "license": "GPL-2.0-or-later",
+    "name": "Kat3x Security Status Adapter",
+    "release": "0.1.1",
+    "slug": "kat3x-security-status-adapter"
+  },
+  "receipt_contract": "security-status-adapter.receipt/0.4",
+  "schema": "fabbrica.json/0.4",
+  "skeleton": {
+    "frozen_at": null,
+    "load_check": "reflection-final-path-hooks",
+    "modules": [
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Canonico",
+        "origin_sha256": "d7417dd967edbb6107b8ecbb140161910d0e0d175e59feab37406ca6918aba21",
+        "path": "scheletro/src/Canonico.php",
+        "sha256": "9094e62e03770c700a1bf3a76ab430d82f1d92de52fed73f7a8f531cb4972eea"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Firma",
+        "origin_sha256": "0d3a9c4570a96f022f47590c981064d5f3fed49e361a9b9ce68e3f3b39ea7800",
+        "path": "scheletro/src/Firma.php",
+        "sha256": "1414cf6d3f3c94395ea138e32252119df92d28968b248e35ee0d94597746dc69"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Letture",
+        "origin_sha256": "c44240b3e70a61669af4a969cd85cdea4291c909341146598cb02ce564fe40ec",
+        "path": "scheletro/src/Letture.php",
+        "sha256": "03fc2496a725455ad3063c8e58c51ae235a87bdd653f4df62b843d0d51ddd63e"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Stato",
+        "origin_sha256": "15bab72cf0aa52a4099e3a242963ce4cf2db520f337acd8fb29c1e6c6e20df7d",
+        "path": "scheletro/src/Stato.php",
+        "sha256": "1de8c3cf62866f2160a6109745b3f4b4b5cbb9adc50200d0f66e76c82b57186f"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Ricevuta",
+        "origin_sha256": "e5c2e5bd163187a879a2e1aac2bc0ed01d113c7b804ebdf7684a6dfa83deab2f",
+        "path": "scheletro/src/Ricevuta.php",
+        "sha256": "e2fb7665ee1dafbbb42d1c1f3318363701959d824531bc23a5c39d004cedc207"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Piano",
+        "origin_sha256": "e49398bf158a613a26777a0376067cb1e8f97867cc224b12ec8737d9af2ede37",
+        "path": "scheletro/src/Piano.php",
+        "sha256": "69501aff7556b1f54f4e682aeb7f5e3a233c47628ec6e31715fedbefb51da5b4"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Fabbrica",
+        "origin_sha256": "e13d75a4c6e69ecae7312f25bf99f1e075b93cf39243117908d50ca7a79ed088",
+        "path": "scheletro/src/Fabbrica.php",
+        "sha256": "7bdc6847c3e998e76b8feb642c157b47b95d046b922ebc1583a52095b5a93041"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Chiavi",
+        "origin_sha256": "084cdf9c7aff8a3fdd7be5936638b8d6f3ce2d04a4ebe6486fa2c88787234028",
+        "path": "scheletro/src/Chiavi.php",
+        "sha256": "69eb0cc033279434c8fbad8f9b84fdb76c9e871f90d58849ff2600a9f827f195"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Testo",
+        "origin_sha256": "a9f21a5d98581da8dcbd09aa1b7e80038da56656a11000d7e86d387daab788b8",
+        "path": "scheletro/src/Testo.php",
+        "sha256": "ea2ee29539ca6506577b365f2a0ba6ddd5a878489d583a6447b25a9f11912bf1"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Abilities",
+        "origin_sha256": "1e19b326927cc45244d3dc19a4ec5b20b272ba5c34d66c2ba9477024f277686d",
+        "path": "scheletro/src/Abilities.php",
+        "sha256": "22845163e6c6a57019fd701b103d62dce08091f57d1da47fd4da7502ff399084"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Nodo",
+        "origin_sha256": "fb2ec3ce302423a71a416df2d1670f8f7df48282ece7de417515be83d735207c",
+        "path": "scheletro/src/Nodo.php",
+        "sha256": "b6b45a7ac109388744ff842e9ebed312963e66cc3cb791cdb03abe6da4e8b8fd"
+      },
+      {
+        "class": "Kat3x\\SecurityStatusAdapter\\Scheletro\\Aiuto",
+        "origin_sha256": "e27aa1c9edd6df1489ee01e66c312a59601c578481d9690111f09039e87b0958",
+        "path": "scheletro/src/Aiuto.php",
+        "sha256": "e8971a3ceca35f8a6a8e523f2875ec3e81a7e4bacd840f7786df63242c5957e7"
+      }
+    ],
+    "name": "kat3x-plugin-scheletro",
+    "namespace": "Kat3x\\SecurityStatusAdapter\\Scheletro",
+    "release": "0.3.2"
+  }
+}

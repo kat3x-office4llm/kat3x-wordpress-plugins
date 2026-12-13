@@ -1,0 +1,331 @@
+{
+  "abilities": [
+    {
+      "bench_cases": [
+        "test_rapporto_negato_al_visitatore_e_all_abbonato",
+        "test_stato_solo_riassunto_entro_il_tetto"
+      ],
+      "description": "Returns the five coherence checks of the last page read on this site (robots.txt, llms.txt, main address, structured data, visible questions), each with result, severity, count and what it cannot see. Changes nothing.",
+      "errors": [],
+      "input_schema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "name": "kat3x-seo-coherence/report-read",
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "chiusura": {
+            "type": "string"
+          },
+          "contract": {
+            "enum": [
+              "kat3x-seo-coherence.report/0.1"
+            ],
+            "type": "string"
+          },
+          "esiti": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "conteggio": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "esito": {
+                  "enum": [
+                    "ok",
+                    "problema",
+                    "non_visto",
+                    "non_applicabile"
+                  ],
+                  "type": "string"
+                },
+                "fonte": {
+                  "enum": [
+                    "file",
+                    "virtuale",
+                    "non_c_e",
+                    "file_del_sito",
+                    "kat3x_store_geo",
+                    "due_fonti",
+                    "sottocartella"
+                  ],
+                  "type": "string"
+                },
+                "frase": {
+                  "maxLength": 400,
+                  "type": "string"
+                },
+                "gravita": {
+                  "enum": [
+                    "errore",
+                    "avviso",
+                    "nota",
+                    "nessuna"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "enum": [
+                    "LS-16",
+                    "LS-18",
+                    "LS-01",
+                    "LS-02",
+                    "LS-04",
+                    "LS-05",
+                    "LS-08"
+                  ],
+                  "type": "string"
+                },
+                "motivo": {
+                  "enum": [
+                    "nessuna_lettura",
+                    "pagina_troppo_grande",
+                    "riassunto_oltre_il_tetto",
+                    "sito_in_sottocartella",
+                    "faq_illeggibile"
+                  ],
+                  "type": "string"
+                },
+                "non_vede": {
+                  "maxLength": 300,
+                  "type": "string"
+                },
+                "stato": {
+                  "enum": [
+                    "visto",
+                    "non_visto",
+                    "non_applicabile"
+                  ],
+                  "type": "string"
+                },
+                "tipi": {
+                  "items": {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "valori": {
+                  "items": {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "esito",
+                "stato",
+                "gravita",
+                "conteggio",
+                "frase",
+                "non_vede"
+              ],
+              "type": "object"
+            },
+            "maxItems": 7,
+            "minItems": 7,
+            "type": "array"
+          },
+          "letto_il": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limiti": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "modo": {
+            "anyOf": [
+              {
+                "enum": [
+                  "a"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pagina": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "contract",
+          "letto_il",
+          "modo",
+          "pagina",
+          "esiti",
+          "limiti",
+          "chiusura"
+        ],
+        "type": "object"
+      },
+      "title": "Read the SEO coherence report"
+    },
+    {
+      "bench_cases": [
+        "test_rapporto_negato_al_visitatore_e_all_abbonato"
+      ],
+      "description": "Returns when and how the last page was read, and where robots.txt and llms.txt come from on this site, without reading any page again.",
+      "errors": [],
+      "input_schema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "name": "kat3x-seo-coherence/sources-read",
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "enum": [
+              "kat3x-seo-coherence.sources/0.1"
+            ],
+            "type": "string"
+          },
+          "llms_txt": {
+            "enum": [
+              "non_c_e",
+              "file_del_sito",
+              "kat3x_store_geo",
+              "due_fonti"
+            ],
+            "type": "string"
+          },
+          "modi_di_lettura": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "type": "boolean"
+              },
+              "b": {
+                "enum": [
+                  "A"
+                ],
+                "type": "string"
+              },
+              "c": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "c"
+            ],
+            "type": "object"
+          },
+          "robots_txt": {
+            "enum": [
+              "file",
+              "virtuale",
+              "sottocartella"
+            ],
+            "type": "string"
+          },
+          "store_geo": {
+            "additionalProperties": false,
+            "properties": {
+              "attivo": {
+                "type": "boolean"
+              },
+              "serve": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "attivo",
+              "serve"
+            ],
+            "type": "object"
+          },
+          "ultima_lettura": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "letto_il": {
+                    "maxLength": 20,
+                    "type": "string"
+                  },
+                  "modo": {
+                    "enum": [
+                      "a"
+                    ],
+                    "type": "string"
+                  },
+                  "motivo": {
+                    "anyOf": [
+                      {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pagina": {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "riassunto": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "letto_il",
+                  "pagina",
+                  "modo",
+                  "riassunto",
+                  "motivo"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "contract",
+          "ultima_lettura",
+          "modi_di_lettura",
+          "robots_txt",
+          "llms_txt",
+          "store_geo"
+        ],
+        "type": "object"
+      },
+      "title": "Read the sources of the last reading"
+    }
+  ],
+  "product": "kat3x-seo-coherence",
+  "schema": "kat3x.abilities/0.1"
+}

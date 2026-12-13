@@ -1,0 +1,21 @@
+﻿Codice articolo;Descrizione;Prezzo acquisto;Prezzo;Giacenza;Stato
+DEMO-003;Tazzina in porcellana;1,80;4,20;300;pubblicato
+DEMO-001;Caffè in grani 1 kg;11,00;18,90;40;pubblicato
+DEMO-002;Caffè macinato 250 g;3,10;5,90;120;pubblicato
+DEMO-004;Moka 3 tazze;14,00;24,00;22;pubblicato
+DEMO-005;Moka 6 tazze;17,00;29.50;18;pubblicato
+DEMO-006;Filtri carta (100 pz);0,90;2,10;500;pubblicato
+DEMO-007;Macinacaffè manuale;21,00;42,00;12;pubblicato
+DEMO-008;Bollitore elettrico 1 l;18,00;32,00;9;pubblicato
+DEMO-009;Tè verde 100 g;3,50;6,80;60;pubblicato
+DEMO-011;Zucchero di canna 500 g;1,20;2,40;150;pubblicato
+DEMO-012;Cucchiaini (6 pz);4,00;7,90;45;pubblicato
+DEMO-012;Cucchiaini (6 pz);4,00;8,50;40;pubblicato
+DEMO-013;Vassoio in legno ;8,00;15,00;20;pubblicato
+DEMO-014;Barattolo ermetico;5,00;n.d.;35;pubblicato
+DEMO-015;Cialde compostabili (50);6,00;12,50;70;pubblicato
+DEMO-016;CAPSULE INTENSO (30);4,50;9,00;90;pubblicato
+DEMO-017;Latte in polvere 400 g;2,30;4,60;14;pubblicato
+DEMO-018;Biscotti al burro 300 g;1,90;3,80;55;bozza
+DEMO-020;Macchina espresso professionale;610,00;1.045,00;3;pubblicato
+DEMO-021;Caraffa filtrante;9,00;19,90;10;pubblicato

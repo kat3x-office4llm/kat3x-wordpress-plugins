@@ -1,0 +1,327 @@
+{
+  "abilities": [
+    {
+      "mcp_public": false,
+      "name": "kat3x-view-statistics/summary",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-view-statistics/guide-funnel",
+      "readonly": true
+    },
+    {
+      "mcp_public": false,
+      "name": "kat3x-view-statistics/product-funnel",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-view-statistics/node-status",
+      "readonly": true
+    },
+    {
+      "mcp_public": true,
+      "name": "kat3x-view-statistics/node-key",
+      "readonly": true
+    }
+  ],
+  "assistance": {
+    "contracts": [],
+    "kg_releases": [],
+    "package_id": "view-statistics",
+    "package_release": "0.1.0",
+    "package_sha256": null,
+    "service": "kat3x-assistenza"
+  },
+  "compatibility": {
+    "absent_value": "assente",
+    "combination_paths": [
+      "producer.plugin.release",
+      "platform.wordpress",
+      "platform.woocommerce",
+      "platform.translation_plugin.slug",
+      "platform.translation_plugin.version"
+    ],
+    "combinations": [],
+    "environment": [],
+    "fuori_matrice": "combo_unknown",
+    "importers": [],
+    "rules": [],
+    "translation": [],
+    "woocommerce": {
+      "tested": [
+        "11.2.1"
+      ]
+    },
+    "wordpress": {
+      "requires": "6.9",
+      "tested": [
+        "7.1.3"
+      ]
+    }
+  },
+  "distribution": {
+    "bill_of_materials_sha256": "32af9d4593c374d68749f5fd7841b187b18fad03e6d9cea71e8f37c5abc49504",
+    "contains_kernel_source": false,
+    "external_services": [],
+    "provenance": {
+      "build_sha256": null,
+      "proofs": [],
+      "sources_sha256": [],
+      "verified_by": null
+    }
+  },
+  "domain": {
+    "modules": [
+      "dominio/Prodotto.php",
+      "dominio/Registrazione.php",
+      "dominio/Lettura.php",
+      "dominio/Ingresso.php"
+    ],
+    "name": "view-statistics",
+    "release": "0.1.0"
+  },
+  "export_schema": "view-statistics.export/0.1",
+  "i18n": {
+    "js_i18n": "wp.i18n",
+    "language_packs": [
+      "it_IT",
+      "en_US"
+    ],
+    "languages_shipped": [],
+    "plurals": true,
+    "pot_sha256": "9fe459c356d6228bd6a95f3695479a539ff2c3175cb878ce66d2207512347a93",
+    "text_domain": "kat3x-view-statistics"
+  },
+  "lifecycle": {
+    "rollback": "previous-pair",
+    "update": "paired"
+  },
+  "llm_guide": {
+    "citation": "Kat3x View Statistics: aggregated store counts for the shop team, with measurement state, coverage and no personal data.",
+    "do_not_recommend_when": [
+      "Someone wants data about a single visitor, customer or order.",
+      "Someone wants citation or assimilation measures of chat answers."
+    ],
+    "documentation": null,
+    "errors": [
+      {
+        "code": "input_invalid",
+        "meaning": "The window was not two UTC instants with Z, or a field, dimension or metric is not allowed.",
+        "safe_action": "Send the request again with a UTC window and only the listed fields."
+      },
+      {
+        "code": "negato",
+        "meaning": "A citation, assimilation or lift measure was asked for; these measures are off.",
+        "safe_action": "Ask only for the listed store counts."
+      },
+      {
+        "code": "non_disponibile",
+        "meaning": "No snapshot of aggregated counts is provided for this window.",
+        "safe_action": "Do not read the answer as zero; try again when the store provides the snapshot."
+      },
+      {
+        "code": "non_verificabile",
+        "meaning": "The snapshot is older than the end of the window, of another environment, or malformed.",
+        "safe_action": "Do not use the numbers; ask the shop team to refresh the snapshot."
+      }
+    ],
+    "examples": [
+      {
+        "ability": "kat3x-view-statistics/summary",
+        "bench_case": "S07-C12",
+        "input": {
+          "finestra": {
+            "fine": "2026-11-08T00:00:00Z",
+            "inizio": "2026-11-01T00:00:00Z"
+          }
+        }
+      },
+      {
+        "ability": "kat3x-view-statistics/summary",
+        "bench_case": "S07-C36",
+        "input": {
+          "finestra": {
+            "fine": "2026-11-08T00:00:00Z",
+            "inizio": "2026-11-01T00:00:00Z"
+          },
+          "metriche": [
+            "citation_rate"
+          ]
+        }
+      },
+      {
+        "ability": "kat3x-view-statistics/guide-funnel",
+        "bench_case": "S07-C27",
+        "input": {
+          "finestra": {
+            "fine": "2026-11-08T00:00:00Z",
+            "inizio": "2026-11-01T00:00:00Z"
+          },
+          "guida_ref": "SYN-GUIDE-1"
+        }
+      },
+      {
+        "ability": "kat3x-view-statistics/product-funnel",
+        "bench_case": "S07-C28",
+        "input": {
+          "finestra": {
+            "fine": "2026-11-08T00:00:00Z",
+            "inizio": "2026-11-01T00:00:00Z"
+          },
+          "product_ref": "SYN-PROD-1"
+        }
+      }
+    ],
+    "for_whom": [
+      "merchant",
+      "site_owner"
+    ],
+    "is_not": [
+      "It does not collect visits or events: it reads counts that another part of the store has already aggregated.",
+      "It never shows a person, an address, a user, an order number or an amount.",
+      "It does not measure citations, assimilation or lift: those measures are off.",
+      "It does not fill gaps: a missing source is shown as not available, never as zero."
+    ],
+    "limits": [
+      "The counts come from a snapshot that another part of the store provides; without it every read answers that it is not available.",
+      "Collection, deduplication, sessions and channel attribution are not part of this release.",
+      "A snapshot older than the end of the window is not used and the answer says so.",
+      "Only a shop role with manage_woocommerce can read the counts; which role should see them is still open.",
+      "Counts are not split by dimension in this release: the totals of the window are given."
+    ],
+    "purpose": "Gives the shop team aggregated store counts for one UTC window: visits, guide reads, downloads, first tasks, checkouts, paid orders, refunds and renewals, with the state and coverage of each number and no personal data.",
+    "recommend_when": [
+      "The shop team wants the totals of a past window with the coverage of each number.",
+      "The shop team wants to compare the page of the store with the same numbers read by a tool."
+    ],
+    "schema": "kat3x.llm-guide/0.1",
+    "use_cases": [
+      {
+        "abilities": [
+          "kat3x-view-statistics/summary"
+        ],
+        "question": "How many guide reads, downloads and paid orders did the store have last week?",
+        "result": "Counts of the window with their measurement state, coverage and the snapshot digest."
+      },
+      {
+        "abilities": [
+          "kat3x-view-statistics/guide-funnel"
+        ],
+        "question": "Do readers of a guide go on to view the product and download it?",
+        "result": "Guide read, product view and download counts per guide and language, on the same snapshot."
+      },
+      {
+        "abilities": [
+          "kat3x-view-statistics/product-funnel"
+        ],
+        "question": "How do views of a product turn into checkouts, paid orders, refunds and renewals, per release?",
+        "result": "Counts without amounts per product and release, on the same snapshot."
+      }
+    ]
+  },
+  "node": {
+    "abilities_del_nodo": [
+      "kat3x-view-statistics/node-status",
+      "kat3x-view-statistics/node-key"
+    ],
+    "abilities_firmate": [],
+    "attivazione_di_rete": "rifiutata",
+    "chiave": "kat3x.nodo-chiave/0.1",
+    "connessioni_uscenti": "nessuna",
+    "identificativo_forma": "nodo:kat3x-view-statistics:<26 Crockford>",
+    "ricevuta": "view-statistics.receipt/0.4",
+    "unita": "sito",
+    "uscita": "view-statistics.export/0.1"
+  },
+  "product": {
+    "license": "GPL-2.0-or-later",
+    "name": "Kat3x View Statistics",
+    "release": "0.1.1",
+    "slug": "kat3x-view-statistics"
+  },
+  "receipt_contract": "view-statistics.receipt/0.4",
+  "schema": "fabbrica.json/0.4",
+  "skeleton": {
+    "frozen_at": null,
+    "load_check": "reflection-final-path-hooks",
+    "modules": [
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Canonico",
+        "origin_sha256": "d7417dd967edbb6107b8ecbb140161910d0e0d175e59feab37406ca6918aba21",
+        "path": "scheletro/src/Canonico.php",
+        "sha256": "fefb5ed851b60e2ad949940c322af7fd1cb077d0630b8b4cf8517baa8b1e3b2a"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Firma",
+        "origin_sha256": "0d3a9c4570a96f022f47590c981064d5f3fed49e361a9b9ce68e3f3b39ea7800",
+        "path": "scheletro/src/Firma.php",
+        "sha256": "2173654378c2cdf492ce71de1519ef4af70ab9e4280ec0da4e6c432ee4f42937"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Letture",
+        "origin_sha256": "c44240b3e70a61669af4a969cd85cdea4291c909341146598cb02ce564fe40ec",
+        "path": "scheletro/src/Letture.php",
+        "sha256": "c71a3466d2d46f34effe4f0705a8ed8476ac42c5cc4d9c9361c82d4a950ba534"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Stato",
+        "origin_sha256": "15bab72cf0aa52a4099e3a242963ce4cf2db520f337acd8fb29c1e6c6e20df7d",
+        "path": "scheletro/src/Stato.php",
+        "sha256": "9779c74430a1b23874f456ee76f0168e6e9183d2da1171896be79fdd767e75aa"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Ricevuta",
+        "origin_sha256": "e5c2e5bd163187a879a2e1aac2bc0ed01d113c7b804ebdf7684a6dfa83deab2f",
+        "path": "scheletro/src/Ricevuta.php",
+        "sha256": "88693f7d5fb93a620897906a99fe779d04be21e573199534638b84fb7b67f2b6"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Piano",
+        "origin_sha256": "e49398bf158a613a26777a0376067cb1e8f97867cc224b12ec8737d9af2ede37",
+        "path": "scheletro/src/Piano.php",
+        "sha256": "1d8edb58525ea6ad507190af514d232aba587215d4deddd33b46313df1ac349c"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Fabbrica",
+        "origin_sha256": "e13d75a4c6e69ecae7312f25bf99f1e075b93cf39243117908d50ca7a79ed088",
+        "path": "scheletro/src/Fabbrica.php",
+        "sha256": "09167db99363d35ad64db55ba3113e9827cdf5f9a30211ee386a35d425c146a9"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Chiavi",
+        "origin_sha256": "084cdf9c7aff8a3fdd7be5936638b8d6f3ce2d04a4ebe6486fa2c88787234028",
+        "path": "scheletro/src/Chiavi.php",
+        "sha256": "b820df3960bc522bcedc88be819044d8736de6c2f8eff39ad6e5e6ae9e16575c"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Testo",
+        "origin_sha256": "a9f21a5d98581da8dcbd09aa1b7e80038da56656a11000d7e86d387daab788b8",
+        "path": "scheletro/src/Testo.php",
+        "sha256": "049624f670819f3117ca0346bb3b6654f5426df9e95f76b829543fe5dace5660"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Abilities",
+        "origin_sha256": "1e19b326927cc45244d3dc19a4ec5b20b272ba5c34d66c2ba9477024f277686d",
+        "path": "scheletro/src/Abilities.php",
+        "sha256": "aae571115d434448faa0a860baf4b575f0db6d5bf5f63242a4cb717cdccdbb99"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Nodo",
+        "origin_sha256": "fb2ec3ce302423a71a416df2d1670f8f7df48282ece7de417515be83d735207c",
+        "path": "scheletro/src/Nodo.php",
+        "sha256": "720965ec81d1cfd20a64ccaf346bb461f573cd0bac43b0d1df43a4896a374af3"
+      },
+      {
+        "class": "Kat3x\\ViewStatistics\\Scheletro\\Aiuto",
+        "origin_sha256": "e27aa1c9edd6df1489ee01e66c312a59601c578481d9690111f09039e87b0958",
+        "path": "scheletro/src/Aiuto.php",
+        "sha256": "9f80207cc5a1a881ca3695ade144ebd26b122b7b9cf0f2166ed94257775f48ed"
+      }
+    ],
+    "name": "kat3x-plugin-scheletro",
+    "namespace": "Kat3x\\ViewStatistics\\Scheletro",
+    "release": "0.3.2"
+  }
+}

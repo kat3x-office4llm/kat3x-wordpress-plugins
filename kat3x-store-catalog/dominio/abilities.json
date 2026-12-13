@@ -1,0 +1,1505 @@
+{
+  "schema": "kat3x.abilities/0.1",
+  "product": "kat3x-store-catalog",
+  "abilities": [
+    {
+      "name": "kat3x-store-catalog/catalog-search",
+      "title": "Search the plugin catalog",
+      "description": "Searches the published plugin catalog by words or by problem code and returns a page of matching plugins with name, release and the problem each one solves. Reads approved catalog data only.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "problem_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "s04.catalog/0.1"
+            ]
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "catalog.search"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "SOURCE_UNAVAILABLE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "projection_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35
+          },
+          "data": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "product_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "release": {
+                          "type": "string"
+                        },
+                        "problem_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "problema": {
+                          "type": "string"
+                        },
+                        "acquistabile": {
+                          "type": "boolean"
+                        },
+                        "lingua_resa": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "product_id",
+                        "name",
+                        "release",
+                        "problem_ids",
+                        "problema",
+                        "acquistabile",
+                        "lingua_resa"
+                      ]
+                    }
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "next_cursor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "items",
+                  "total",
+                  "next_cursor"
+                ]
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "enum": [
+                    "s04.proiezione"
+                  ]
+                },
+                "source_revision": {
+                  "type": "string"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "enum": [
+                    "catalogo"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                },
+                "evidence_kind": {
+                  "type": "string",
+                  "enum": [
+                    "proiezione_pubblica"
+                  ]
+                }
+              },
+              "required": [
+                "source_id",
+                "source_revision",
+                "source_digest",
+                "locator",
+                "observed_at",
+                "evidence_kind"
+              ]
+            }
+          },
+          "limits": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "NO_RANKING_GUARANTEE",
+                "SOLA_LETTURA"
+              ]
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "VALIDATION_FAILED",
+                    "SOURCE_UNAVAILABLE"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "capability",
+          "version",
+          "status",
+          "observed_at",
+          "projection_revision",
+          "locale",
+          "data",
+          "provenance",
+          "limits",
+          "errors"
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "source_unavailable"
+      ],
+      "bench_cases": [
+        "S04-C01",
+        "S04-C03",
+        "S04-C23",
+        "S04-C26",
+        "S04-C36",
+        "S04-C38"
+      ]
+    },
+    {
+      "name": "kat3x-store-catalog/catalog-get",
+      "title": "Read one plugin sheet",
+      "description": "Returns the public sheet of one plugin: release and archive digest, texts in the requested language, declared compatibility, facts with sources and live shop availability. Nothing is changed.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "release": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$"
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "s04.catalog/0.1"
+            ]
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "catalog.get"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "NOT_FOUND",
+              "NON_VERIFICABILE",
+              "SOURCE_UNAVAILABLE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "projection_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35
+          },
+          "data": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "product_id": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "problem_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "release": {
+                    "type": "string"
+                  },
+                  "release_zip_sha256": {
+                    "type": "string"
+                  },
+                  "release_promossa": {
+                    "type": "string"
+                  },
+                  "qualification_ref": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "approval_ref": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "publication_state": {
+                    "type": "string",
+                    "enum": [
+                      "approvata"
+                    ]
+                  },
+                  "pubblicazione_woocommerce": {
+                    "type": "string",
+                    "enum": [
+                      "NON_OSSERVABILE_ORA",
+                      "OSSERVATA",
+                      "NON_OSSERVATA"
+                    ]
+                  },
+                  "canonical_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "compatibility": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "requires_wp": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "tested_wp": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "tested_wc": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "tested_combinations": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "requires_wp",
+                      "tested_wp",
+                      "tested_wc",
+                      "tested_combinations"
+                    ]
+                  },
+                  "languages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "lingua_resa": {
+                    "type": "string"
+                  },
+                  "fallback": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "testi": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "problema": {
+                        "type": "string"
+                      },
+                      "cosa_fa": {
+                        "type": "string"
+                      },
+                      "cosa_non_fa": {
+                        "type": "string"
+                      },
+                      "esempio": {
+                        "type": "string"
+                      },
+                      "requisiti": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "problema",
+                      "cosa_fa",
+                      "cosa_non_fa",
+                      "esempio",
+                      "requisiti"
+                    ]
+                  },
+                  "guida": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "download": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "release": {
+                        "type": "string"
+                      },
+                      "zip_sha256": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "release",
+                      "zip_sha256"
+                    ]
+                  },
+                  "solved_problems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fatto": {
+                          "type": "string"
+                        },
+                        "valore": {
+                          "type": [
+                            "string",
+                            "number",
+                            "boolean"
+                          ]
+                        },
+                        "fonte": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "fatto",
+                        "valore",
+                        "fonte"
+                      ]
+                    }
+                  },
+                  "knowledge": {
+                    "type": "string",
+                    "enum": [
+                      "PRESENTE",
+                      "ASSENTE"
+                    ]
+                  },
+                  "funzioni": {
+                    "type": [
+                      "array",
+                      "string"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "directory": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "stato": {
+                        "type": "string"
+                      },
+                      "approvato": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "stato",
+                      "approvato"
+                    ]
+                  },
+                  "commercial": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "origine": {
+                        "type": "string",
+                        "enum": [
+                          "server_woocommerce"
+                        ]
+                      },
+                      "observed_at": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                      },
+                      "stato": {
+                        "type": "string",
+                        "enum": [
+                          "SOURCE_UNAVAILABLE",
+                          "NON_OSSERVATA",
+                          "OSSERVATA"
+                        ]
+                      },
+                      "prezzo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "valuta": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "disponibilita": {
+                        "type": "string"
+                      },
+                      "motivo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "acquistabile": {
+                        "type": "boolean"
+                      },
+                      "url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "revisione": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "origine",
+                      "observed_at",
+                      "stato",
+                      "prezzo",
+                      "valuta",
+                      "disponibilita",
+                      "motivo",
+                      "acquistabile",
+                      "url",
+                      "revisione"
+                    ]
+                  },
+                  "acquistabile": {
+                    "type": "boolean"
+                  },
+                  "acquisto_proposto": {
+                    "type": "boolean"
+                  },
+                  "diritto_download": {
+                    "type": "string",
+                    "enum": [
+                      "NON_ATTESTATO"
+                    ]
+                  },
+                  "link_commerciali": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "descrizione_stato": {
+                    "type": "string",
+                    "enum": [
+                      "STANTIA_DICHIARATA",
+                      "CORRENTE"
+                    ]
+                  },
+                  "limiti": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "SOLA_LETTURA",
+                        "PREZZO_DAL_SERVER",
+                        "DIRITTO_DOWNLOAD_DI_S08",
+                        "NEGOZIO_NON_RAGGIUNGIBILE",
+                        "LINGUA_DI_RIPIEGO"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "product_id",
+                  "slug",
+                  "name",
+                  "problem_ids",
+                  "release",
+                  "release_zip_sha256",
+                  "release_promossa",
+                  "qualification_ref",
+                  "approval_ref",
+                  "publication_state",
+                  "pubblicazione_woocommerce",
+                  "canonical_url",
+                  "compatibility",
+                  "languages",
+                  "lingua_resa",
+                  "fallback",
+                  "testi",
+                  "guida",
+                  "download",
+                  "solved_problems",
+                  "knowledge",
+                  "funzioni",
+                  "directory",
+                  "commercial",
+                  "acquistabile",
+                  "acquisto_proposto",
+                  "diritto_download",
+                  "link_commerciali",
+                  "descrizione_stato",
+                  "limiti"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "product_id": {
+                    "type": "string"
+                  },
+                  "release": {
+                    "type": "string"
+                  },
+                  "promozione": {
+                    "type": "boolean"
+                  },
+                  "release_servita": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "product_id",
+                  "release",
+                  "promozione",
+                  "release_servita"
+                ]
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "enum": [
+                    "s04.proiezione"
+                  ]
+                },
+                "source_revision": {
+                  "type": "string"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "enum": [
+                    "catalogo"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                },
+                "evidence_kind": {
+                  "type": "string",
+                  "enum": [
+                    "proiezione_pubblica"
+                  ]
+                }
+              },
+              "required": [
+                "source_id",
+                "source_revision",
+                "source_digest",
+                "locator",
+                "observed_at",
+                "evidence_kind"
+              ]
+            }
+          },
+          "limits": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "SOLA_LETTURA",
+                "PREZZO_DAL_SERVER",
+                "DIRITTO_DOWNLOAD_DI_S08",
+                "NEGOZIO_NON_RAGGIUNGIBILE",
+                "LINGUA_DI_RIPIEGO"
+              ]
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "VALIDATION_FAILED",
+                    "NOT_FOUND",
+                    "NON_VERIFICABILE",
+                    "SOURCE_UNAVAILABLE"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "capability",
+          "version",
+          "status",
+          "observed_at",
+          "projection_revision",
+          "locale",
+          "data",
+          "provenance",
+          "limits",
+          "errors"
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "not_found",
+        "non_verificabile",
+        "source_unavailable"
+      ],
+      "bench_cases": [
+        "S04-C02",
+        "S04-C04",
+        "S04-C05",
+        "S04-C06",
+        "S04-C07",
+        "S04-C16",
+        "S04-C17",
+        "S04-C18",
+        "S04-C22",
+        "S04-C25",
+        "S04-C27",
+        "S04-C28",
+        "S04-C31",
+        "S04-C33",
+        "S04-C37",
+        "S04-C41"
+      ]
+    },
+    {
+      "name": "kat3x-store-catalog/catalog-compare",
+      "title": "Compare two plugins on facts with sources",
+      "description": "Puts two plugins side by side on the requested facts. Every fact carries its source or is marked unknown; no rating, ranking or winner is given, and the conflict of interest is stated.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]{1,40}$"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$"
+          }
+        },
+        "required": [
+          "product_ids",
+          "facts"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "s04.catalog/0.1"
+            ]
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "catalog.compare"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "SOURCE_UNAVAILABLE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "projection_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35
+          },
+          "data": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "prodotti": {
+                    "type": "array",
+                    "maxItems": 2,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "product_id": {
+                          "type": "string"
+                        },
+                        "tipo": {
+                          "type": "string",
+                          "enum": [
+                            "catalogo",
+                            "alternativa",
+                            "sconosciuto"
+                          ]
+                        },
+                        "stato": {
+                          "type": "string",
+                          "enum": [
+                            "PUBBLICO",
+                            "CON_FONTE",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "release": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "fatti": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "valore": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean"
+                                ]
+                              },
+                              "fonte": {
+                                "type": "object"
+                              },
+                              "stato": {
+                                "type": "string",
+                                "enum": [
+                                  "UNKNOWN"
+                                ]
+                              },
+                              "motivo": {
+                                "type": "string",
+                                "enum": [
+                                  "fonte_assente"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "product_id",
+                        "tipo",
+                        "stato",
+                        "release",
+                        "name",
+                        "fatti"
+                      ]
+                    }
+                  },
+                  "fatti_con_fonte": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rating": {
+                    "type": "null"
+                  },
+                  "classifica": {
+                    "type": "null"
+                  },
+                  "primato": {
+                    "type": "null"
+                  },
+                  "primato_stato": {
+                    "type": "string",
+                    "enum": [
+                      "NON_VERIFICABILE"
+                    ]
+                  },
+                  "conflitto_interessi": {
+                    "type": "string",
+                    "enum": [
+                      "gestore_vende_prodotti_factory"
+                    ]
+                  }
+                },
+                "required": [
+                  "prodotti",
+                  "fatti_con_fonte",
+                  "rating",
+                  "classifica",
+                  "primato",
+                  "primato_stato",
+                  "conflitto_interessi"
+                ]
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "enum": [
+                    "s04.proiezione"
+                  ]
+                },
+                "source_revision": {
+                  "type": "string"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "enum": [
+                    "catalogo"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                },
+                "evidence_kind": {
+                  "type": "string",
+                  "enum": [
+                    "fatti_con_fonte"
+                  ]
+                }
+              },
+              "required": [
+                "source_id",
+                "source_revision",
+                "source_digest",
+                "locator",
+                "observed_at",
+                "evidence_kind"
+              ]
+            }
+          },
+          "limits": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "NO_RANKING_GUARANTEE",
+                "CONFLITTO_DI_INTERESSI_DICHIARATO",
+                "SOLA_LETTURA"
+              ]
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "VALIDATION_FAILED",
+                    "SOURCE_UNAVAILABLE"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "capability",
+          "version",
+          "status",
+          "observed_at",
+          "projection_revision",
+          "locale",
+          "data",
+          "provenance",
+          "limits",
+          "errors"
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "source_unavailable"
+      ],
+      "bench_cases": [
+        "S04-C12",
+        "S04-C13",
+        "S04-C14",
+        "S04-C15",
+        "S04-C21"
+      ]
+    },
+    {
+      "name": "kat3x-store-catalog/catalog-compatibility",
+      "title": "Check WordPress and WooCommerce versions",
+      "description": "Checks one plugin release against a WordPress and a WooCommerce version. The answer is verified only when a recorded combination with its proof exists; otherwise it stays unknown.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "release": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "wordpress": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "woocommerce": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "translation_plugin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$"
+          }
+        },
+        "required": [
+          "product_id",
+          "wordpress",
+          "woocommerce"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "s04.catalog/0.1"
+            ]
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "catalog.compatibility"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "VALIDATION_FAILED",
+              "NOT_FOUND",
+              "NON_VERIFICABILE",
+              "SOURCE_UNAVAILABLE"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "projection_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35
+          },
+          "data": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "product_id": {
+                    "type": "string"
+                  },
+                  "release": {
+                    "type": "string"
+                  },
+                  "wordpress": {
+                    "type": "string"
+                  },
+                  "woocommerce": {
+                    "type": "string"
+                  },
+                  "translation_plugin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "requires_wp": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tested_wp": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tested_wc": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "combinazione": {
+                    "type": "string",
+                    "enum": [
+                      "UNKNOWN",
+                      "VERIFICATA"
+                    ]
+                  },
+                  "esito": {
+                    "type": "string",
+                    "enum": [
+                      "UNKNOWN",
+                      "NON_VERIFICABILE",
+                      "VERIFICATA_NELLA_COMBINAZIONE"
+                    ]
+                  },
+                  "motivo": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "prova": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_id",
+                  "release",
+                  "wordpress",
+                  "woocommerce",
+                  "translation_plugin",
+                  "requires_wp",
+                  "tested_wp",
+                  "tested_wc",
+                  "combinazione",
+                  "esito",
+                  "motivo",
+                  "prova"
+                ]
+              },
+              {
+                "type": "array",
+                "maxItems": 0
+              }
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "enum": [
+                    "s04.proiezione"
+                  ]
+                },
+                "source_revision": {
+                  "type": "string"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "enum": [
+                    "catalogo"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+                },
+                "evidence_kind": {
+                  "type": "string",
+                  "enum": [
+                    "compatibilita_dichiarata"
+                  ]
+                }
+              },
+              "required": [
+                "source_id",
+                "source_revision",
+                "source_digest",
+                "locator",
+                "observed_at",
+                "evidence_kind"
+              ]
+            }
+          },
+          "limits": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "REQUIRES_E_TESTED_SEPARATI",
+                "SOLA_LETTURA"
+              ]
+            }
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "VALIDATION_FAILED",
+                    "NOT_FOUND",
+                    "NON_VERIFICABILE",
+                    "SOURCE_UNAVAILABLE"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "motivo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "capability",
+          "version",
+          "status",
+          "observed_at",
+          "projection_revision",
+          "locale",
+          "data",
+          "provenance",
+          "limits",
+          "errors"
+        ]
+      },
+      "errors": [
+        "validation_failed",
+        "not_found",
+        "non_verificabile",
+        "source_unavailable"
+      ],
+      "bench_cases": [
+        "S04-C08",
+        "S04-C09",
+        "S04-C10",
+        "S04-C11"
+      ]
+    }
+  ]
+}

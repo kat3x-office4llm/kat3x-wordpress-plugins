@@ -1,0 +1,107 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-action-doctor 0.1.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/Pagina.php:32
+msgid "A signature covers declared observations, not causes, recipient delivery or hosting health. Source times can differ. No report is saved."
+msgstr ""
+
+#: admin/Pagina.php:10
+msgid "Action Doctor"
+msgstr ""
+
+#: admin/Pagina.php:10 admin/Pagina.php:22
+msgid "Kat3x Action Doctor"
+msgstr ""
+
+#: dominio/Prodotto.php:79
+msgid "Local node unavailable. Activate the plugin before reading."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Manual read-only observations. No resend or repair. Email channel: none supported in 0.1. Single site only."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: dominio/Prodotto.php:80
+msgid "Observation unavailable. No delivery or cause is established."
+msgstr ""
+
+#: dominio/Prodotto.php:77
+msgid "Permission denied."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read WP-Cron events"
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Read WooCommerce webhook states"
+msgstr ""
+
+#: admin/Pagina.php:31
+msgid "Read local dossier"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the Action Scheduler queue"
+msgstr ""
+
+#: dominio/abilities.generato.php:25
+msgid "Read the email channel"
+msgstr ""
+
+#: dominio/abilities.generato.php:31
+msgid "Read the full local dossier"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: kat3x-action-doctor.php:60
+msgid "Read-only local diagnostic observations."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Reads Action Scheduler actions in a bounded UTC window and returns a signed receipt with each status and late pending actions. Runs, retries and deletes nothing."
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Reads WooCommerce webhook status and failure counters and returns a signed receipt. No URL, secret or payload is read and no delivery is sent or retried."
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Reads scheduled WP-Cron events in a bounded UTC window from the stored cron option and returns a signed receipt with overdue events. Triggers no event."
+msgstr ""
+
+#: dominio/abilities.generato.php:32
+msgid "Reads the four local channels together (queue, cron events, webhooks and email) in one bounded UTC window and returns one signed receipt with a channel for each."
+msgstr ""
+
+#: dominio/abilities.generato.php:26
+msgid "Reports the email channel in a signed receipt. Release 0.1 supports no email source, so the channel is marked not observable; no mail is sent."
+msgstr ""
+
+#: dominio/Prodotto.php:78
+msgid "Request refused."
+msgstr ""
+

@@ -1,0 +1,143 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-guides-knowledge 0.1.2\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: admin/Pagina.php:48
+msgid "Approve"
+msgstr ""
+
+#: admin/Pagina.php:44
+msgid "Approved"
+msgstr ""
+
+#: admin/Pagina.php:32
+msgid "Each plugin release comes with its guides. Here you approve a guide package after reading it, then publish it. Visitors only see published guides."
+msgstr ""
+
+#: admin/Pagina.php:59
+msgid "Guide packages are loaded with WP-CLI: wp kat3x-guides carica <file>. A package is published only after approval and after the release is qualified."
+msgstr ""
+
+#: admin/Pagina.php:12
+msgid "Kat3x Guides Knowledge"
+msgstr ""
+
+#: dominio/abilities.generato.php:25
+msgid "Look up a known problem"
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: dominio/Prodotto.php:96
+msgid "No published guide matches this request."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: admin/Pagina.php:43
+msgid "Plugin"
+msgstr ""
+
+#: admin/Pagina.php:12 admin/Pagina.php:31
+msgid "Plugin guides"
+msgstr ""
+
+#: admin/Pagina.php:48
+msgid "Publish"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Read one guide"
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: kat3x-guides-knowledge.php:102
+msgid "Read the published guides of plugin releases."
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "Read the steps of a task"
+msgstr ""
+
+#: admin/Pagina.php:43
+msgid "Release"
+msgstr ""
+
+#: dominio/abilities.generato.php:14
+msgid "Returns one published guide, or one of its sections, in the requested language or its declared fallback, with notices, cited facts, sources and the release it belongs to. Nothing is changed."
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Returns the documented steps of one task of a plugin release: prerequisites, steps, how to check the result, how to recover and the limits, with the facts it cites. Nothing is changed."
+msgstr ""
+
+#: dominio/abilities.generato.php:26
+msgid "Returns what the documentation says about one known problem of a plugin release: probable cause, evidence to collect, remedy and its limit. The cause is documented, not observed on the site. Nothing is changed."
+msgstr ""
+
+#: dominio/Guide.php:372
+msgid "Search the guides"
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Search the published guides"
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Searches the sections of the published guides of plugin releases for a short text in one language, with the sources of each hit, the release and a cursor for the next page. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:44
+msgid "State"
+msgstr ""
+
+#: dominio/Prodotto.php:97
+msgid "The guide cannot be shown right now."
+msgstr ""
+
+#: dominio/Prodotto.php:90
+msgid "The request was refused. Reload the page and try again."
+msgstr ""
+
+#: dominio/Prodotto.php:92
+msgid "This guide is not available in your language yet. It is shown in another language; no automatic translation is used."
+msgstr ""
+
+#: dominio/Prodotto.php:93
+msgid "This guide is not available in your language yet. No automatic translation is shown."
+msgstr ""
+
+#: dominio/Prodotto.php:91
+msgid "This guide is still being rewritten in plain words. Some parts may be hard to follow."
+msgstr ""
+
+#: dominio/Prodotto.php:95
+msgid "This guide may be out of date: one of its sources changed after it was approved."
+msgstr ""
+
+#: dominio/Prodotto.php:94
+msgid "You are reading the guide of an older version of the plugin."
+msgstr ""
+
+#: dominio/Prodotto.php:89
+msgid "You do not have permission to change the guides."
+msgstr ""
+

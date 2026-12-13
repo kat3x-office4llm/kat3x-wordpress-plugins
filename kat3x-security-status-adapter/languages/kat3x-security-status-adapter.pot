@@ -1,0 +1,91 @@
+# Generated from the release ZIP. LIMITE INFERIORE: lexical PHP scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: kat3x-security-status-adapter 0.1.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dominio/abilities.generato.php:14
+msgid "Counts the security alerts of the last day, week or month by closed category and gravity. Only counts are returned, never an address, user name, email, request or file path. The incident register is not part of this release. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:26
+msgid "Current status: %s."
+msgstr ""
+
+#: dominio/abilities.generato.php:19
+msgid "List security recommendations"
+msgstr ""
+
+#: dominio/abilities.generato.php:20
+msgid "Lists the checks a person should do, from a closed list of codes, each with its gravity and an optional guide reference. A person always acts: no command, action link or acting tool is ever returned. Nothing is changed."
+msgstr ""
+
+#: scheletro/src/Nodo.php:88
+msgid "Network activation is not supported. Code: node_network_activation_refused"
+msgstr ""
+
+#: admin/Pagina.php:28
+msgid "No address, user name or email is shown or kept, and no connection to another site is opened."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Node public key"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Node status"
+msgstr ""
+
+#: scheletro/src/Nodo.php:225
+msgid "Read local node identity and state."
+msgstr ""
+
+#: scheletro/src/Nodo.php:226
+msgid "Read the public signing key."
+msgstr ""
+
+#: dominio/abilities.generato.php:7
+msgid "Read the security status"
+msgstr ""
+
+#: kat3x-security-status-adapter.php:86
+msgid "Read-only security status for the site administrator."
+msgstr ""
+
+#: dominio/abilities.generato.php:8
+msgid "Reads the protection state of the site from the chosen security component, reduced to closed values: overall state, component state, login protection and two-step sign-in for administrators. Nothing is changed."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Security component state: connected."
+msgstr ""
+
+#: admin/Pagina.php:23
+msgid "Security component state: not connected. The status answers that it cannot be checked."
+msgstr ""
+
+#: dominio/abilities.generato.php:13
+msgid "Summarize security alerts"
+msgstr ""
+
+#: kat3x-security-status-adapter.php:93
+msgid "The request was refused: a field is unknown or malformed."
+msgstr ""
+
+#: admin/Pagina.php:21
+msgid "This plugin shows the site administrator a short security status: whether the site is protected, how many alerts there were and which checks a person should do. It does not protect the site by itself and it never changes a setting."
+msgstr ""
+
+#: admin/Pagina.php:24
+msgid "Thresholds and time windows: connected."
+msgstr ""
+
+#: admin/Pagina.php:24
+msgid "Thresholds and time windows: not connected. The status answers that it cannot be checked."
+msgstr ""
+
+#: admin/Pagina.php:16
+msgid "You are not allowed to see this page."
+msgstr ""
+
