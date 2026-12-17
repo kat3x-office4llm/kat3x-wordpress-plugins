@@ -2,9 +2,9 @@
 Contributors: office4llm
 Tags: seo, structured-data, robots-txt, llms-txt, diagnostics
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPL-2.0-or-later
 
 Reads what your pages publish for search engines and assistants, and reports contradictions to the administrator. Changes nothing.
@@ -99,6 +99,9 @@ Not always. Two items of the same type in separate blocks usually mean two plugi
 says so as an error for pages, questions and products and as a warning for other types.
 
 == Changelog ==
+= 0.1.4 =
+Tested with WordPress 7.2. No change in behaviour.
+
 = 0.1.3 =
 Page reading uses the standard WordPress output buffer. The checks give the same results.
 
@@ -113,6 +116,9 @@ First release: five read-only coherence checks (robots.txt, llms.txt, main addre
 questions), read from the page the administrator opens. The plugin does not connect to the internet.
 
 == Upgrade Notice ==
+= 0.1.4 =
+Compatibility release for WordPress 7.2. Nothing to do after the update.
+
 = 0.1.3 =
 Page reading uses the standard WordPress output buffer. The checks work as before.
 

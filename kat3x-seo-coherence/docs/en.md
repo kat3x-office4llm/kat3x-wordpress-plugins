@@ -1,4 +1,4 @@
-# Kat3x SEO Coherence · 0.1.3
+# Kat3x SEO Coherence · 0.1.4
 
 Reads what your pages publish for search engines and assistants, and reports contradictions to the administrator. It changes nothing on your site.
 

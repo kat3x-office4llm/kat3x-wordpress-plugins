@@ -12,12 +12,12 @@
     {
       "bytes": 9198,
       "path": "docs/en.md",
-      "sha256": "94cbe500164bbd3dec88275d31ecb9883232fcb2ee50070a047f45276e6b410f"
+      "sha256": "613001f0d70fc9c6db30cc2a6c82a8b2d52061b77fc4bcd376b9486356396251"
     },
     {
       "bytes": 10482,
       "path": "docs/it.md",
-      "sha256": "a33d9624689766a33cb72fec1e75475445371d1f8d2dacd8f56cedb39f2db6fb"
+      "sha256": "847b20db5755b4614f7f065cff609013c05ca5fe4956fc2137e3d6739be918d5"
     },
     {
       "bytes": 5168,
@@ -52,17 +52,17 @@
     {
       "bytes": 5022,
       "path": "kat3x-seo-coherence.php",
-      "sha256": "0b3521349a2943713a549d097af7c7fe0723f3cd971b7ce0981ec79891f71029"
+      "sha256": "be0bb9a2c5877c89399d422a15b688ce632e7d355a450e48383b9efaa449fecc"
     },
     {
       "bytes": 9949,
       "path": "languages/kat3x-seo-coherence.pot",
-      "sha256": "8dc9c191d1df7c1cde97bb2e8182d362ee6f0636bade2c552bda17bac473c085"
+      "sha256": "6ecdb3440d25e8cefbb87dc07cecfd2171930f003c69aa53a6018e3053033f2b"
     },
     {
-      "bytes": 8090,
+      "bytes": 8236,
       "path": "readme.txt",
-      "sha256": "2391aab2535fe9950b75c3d17bf0331721aef3bd0cf1c10a097f1e47701a9bc4"
+      "sha256": "9f3c1db083755d4e74594d2f85a652136634af80a2c7c2fbb1c0dccfa49b10f1"
     },
     {
       "bytes": 13668,

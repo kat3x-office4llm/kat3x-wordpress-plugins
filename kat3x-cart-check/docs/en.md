@@ -1,4 +1,4 @@
-# Kat3x Cart Check · 0.1.0
+# Kat3x Cart Check · 0.1.1
 
 Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order.
 

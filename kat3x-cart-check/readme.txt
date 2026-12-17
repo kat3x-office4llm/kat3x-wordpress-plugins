@@ -2,10 +2,10 @@
 Contributors: office4llm
 Tags: cart, diagnostics, woocommerce, shipping, coupons
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 
 Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order.
@@ -92,12 +92,18 @@ rules. A rule of another plugin shows as a difference at its step, without the p
 No. It tells you what it computed with the rules it could read, and where it could not read.
 
 == Changelog ==
+= 0.1.1 =
+Tested with WordPress 7.2. No change in behaviour.
+
 = 0.1.0 =
 First release: a test cart computed in memory and explained step by step (price, role, coupon, tax, packages and
 shipping, total and expected total), compared with WooCommerce's own calculation of the same cart. No orders, no
 sessions, no emails, no connections.
 
 == Upgrade Notice ==
+= 0.1.1 =
+Compatibility release for WordPress 7.2. Nothing to do after the update.
+
 = 0.1.0 =
 First release. Read-only; stores one summary option only when asked.
 

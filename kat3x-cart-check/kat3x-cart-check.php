@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kat3x Cart Check
  * Description: Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce

@@ -47,12 +47,13 @@
     "wordpress": {
       "requires": "6.9",
       "tested": [
-        "7.1.3"
+        "7.1.3",
+        "7.2"
       ]
     }
   },
   "distribution": {
-    "bill_of_materials_sha256": "122f37046860ed03dece589eca87621f3c67ecd15ea2fae151206c2ce94d2a73",
+    "bill_of_materials_sha256": "955291580f55d2302a4ca189ad33594aefe9ba318f133e582e300d1375d14b5d",
     "contains_kernel_source": false,
     "external_services": [],
     "provenance": {
@@ -78,7 +79,7 @@
     ],
     "languages_shipped": [],
     "plurals": true,
-    "pot_sha256": "8dc9c191d1df7c1cde97bb2e8182d362ee6f0636bade2c552bda17bac473c085",
+    "pot_sha256": "6ecdb3440d25e8cefbb87dc07cecfd2171930f003c69aa53a6018e3053033f2b",
     "text_domain": "kat3x-seo-coherence"
   },
   "lifecycle": {
@@ -102,7 +103,7 @@
   "product": {
     "license": "GPL-2.0-or-later",
     "name": "Kat3x SEO Coherence",
-    "release": "0.1.3",
+    "release": "0.1.4",
     "slug": "kat3x-seo-coherence"
   },
   "receipt_contract": "seo-coherence.receipt/0.4",

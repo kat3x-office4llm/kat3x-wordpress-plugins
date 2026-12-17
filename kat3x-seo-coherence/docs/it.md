@@ -1,4 +1,4 @@
-# Kat3x SEO Coherence · 0.1.3
+# Kat3x SEO Coherence · 0.1.4
 
 Legge ciò che le pagine del tuo sito pubblicano per i motori di ricerca e gli assistenti, e segnala all'amministratore dove si contraddicono. Non cambia niente sul tuo sito.
 
