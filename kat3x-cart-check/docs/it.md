@@ -1,4 +1,4 @@
-# Kat3x Cart Check · 0.1.1
+# Kat3x Cart Check · 0.1.2
 
 Prova un carrello in memoria e spiega prezzo, coupon, tasse e spedizione passo per passo, con la fonte di ogni passo. Non crea ordini.
 

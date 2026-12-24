@@ -7,7 +7,7 @@ Open-source WordPress and WooCommerce plugins by KAT3X for the Office4LLM store.
 | Plugin | What it does | Version | Folder |
 |---|---|---|---|
 | Kat3x Action Doctor | Read-only observations of Action Scheduler, WP-Cron and WooCommerce webhooks, with explicit evidence limits. | 0.1.2 | [kat3x-action-doctor](./kat3x-action-doctor/) |
-| Kat3x Cart Check | Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order. | 0.1.1 | [kat3x-cart-check](./kat3x-cart-check/) |
+| Kat3x Cart Check | Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order. | 0.1.2 | [kat3x-cart-check](./kat3x-cart-check/) |
 | Kat3x Catalog Guard | Compare product lists and read the store catalog without changing it. | 0.5.1 | [kat3x-catalog-guard](./kat3x-catalog-guard/) |
 | Kat3x Guides Knowledge | Public guides of each plugin release, with sources and limits, readable as pages, search and four read-only queries. | 0.1.2 | [kat3x-guides-knowledge](./kat3x-guides-knowledge/) |
 | Kat3x License Updates Bridge | Private views of your own rights, downloads and updates from authorized local sources. | 0.1.2 | [kat3x-license-updates-bridge](./kat3x-license-updates-bridge/) |
@@ -36,7 +36,7 @@ Each plugin states its minimum WordPress and PHP versions in its own readme.txt.
 | Plugin | Version | ZIP SHA-256 | License |
 |---|---|---|---|
 | kat3x-action-doctor | 0.1.2 | 476a709a97e222e9c58a82d693d9e353e25800d04a228c54bca738ad18a7e084 | GPL-2.0-or-later |
-| kat3x-cart-check | 0.1.1 | a0560b264e90a0fec57def4d403c21067adda2c5dd675897d52e7c6221408cf0 | GPL-2.0-or-later |
+| kat3x-cart-check | 0.1.2 | 9374cd7b080aa3816f23001cc32e6323a4bfcc1526b8b92fe28ac8b112d4f7f0 | GPL-2.0-or-later |
 | kat3x-catalog-guard | 0.5.1 | 2149027a9d42cb620e1cbcc14d0cc4b25b2e36fdb0490fe9908c1b926df9ea74 | GPL-2.0-or-later |
 | kat3x-guides-knowledge | 0.1.2 | 302537255a76f6dc6fe2f652c9b02ca67bdba94272b95be35dfc00f66440e476 | GPL-2.0-or-later |
 | kat3x-license-updates-bridge | 0.1.2 | f8e4c2ad596a8d75513f1a491f4c4080174160427c81836d150aed3690343c1a | GPL-2.0-or-later |

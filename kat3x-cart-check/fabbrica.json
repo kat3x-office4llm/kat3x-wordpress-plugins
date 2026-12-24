@@ -58,7 +58,7 @@
     }
   },
   "distribution": {
-    "bill_of_materials_sha256": "138155110153e1e0e276508b24ecea22dc0332f947d1a4541b7be9cce07d07ad",
+    "bill_of_materials_sha256": "e40e301f78d2ab097913db65decf14a83a7968ca8ddcd9901a789ab6e583cebf",
     "contains_kernel_source": false,
     "external_services": [],
     "provenance": {
@@ -84,7 +84,7 @@
     ],
     "languages_shipped": [],
     "plurals": true,
-    "pot_sha256": "ee70dd3dadd582fbe1e721ac11248d9511e8924e6fecb87a61dc8f89b8edb66c",
+    "pot_sha256": "ca7d79e37098967a619752e5e7cc66fe685f939c4b649c90b1ba3d0c4eb42945",
     "text_domain": "kat3x-cart-check"
   },
   "lifecycle": {
@@ -108,7 +108,7 @@
   "product": {
     "license": "GPL-2.0-or-later",
     "name": "Kat3x Cart Check",
-    "release": "0.1.1",
+    "release": "0.1.2",
     "slug": "kat3x-cart-check"
   },
   "receipt_contract": "cart-check.receipt/0.4",

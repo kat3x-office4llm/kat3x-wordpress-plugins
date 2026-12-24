@@ -5,12 +5,13 @@ Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 
 Tests a cart in memory and explains price, coupon, tax and shipping step by step, with the source of each step. Creates no order.
 
 == Description ==
+
 The problem: a customer pays a different amount than the shop owner expects, and nobody can say which rule changed it.
 A coupon, a tax rate, a shipping zone or another plugin can each change the amount of a cart, and the checkout shows only
 the result.
@@ -92,6 +93,9 @@ rules. A rule of another plugin shows as a difference at its step, without the p
 No. It tells you what it computed with the rules it could read, and where it could not read.
 
 == Changelog ==
+= 0.1.2 =
+Readme: every section heading is followed by a blank line, as in the WordPress readme example. No change in behaviour.
+
 = 0.1.1 =
 Tested with WordPress 7.2. No change in behaviour.
 
@@ -101,6 +105,9 @@ shipping, total and expected total), compared with WooCommerce's own calculation
 sessions, no emails, no connections.
 
 == Upgrade Notice ==
+= 0.1.2 =
+Readme layout only. Nothing to do after the update.
+
 = 0.1.1 =
 Compatibility release for WordPress 7.2. Nothing to do after the update.
 
@@ -108,6 +115,7 @@ Compatibility release for WordPress 7.2. Nothing to do after the update.
 First release. Read-only; stores one summary option only when asked.
 
 == Privacy ==
+
 The plugin keeps only the summary of the last test the administrator chose to keep: steps, results, sources and the
 country of the test. It stores no coupon code, address, customer or visitor data, and it sends nothing outside the site.
 The option is removed when the plugin is uninstalled. Protect database access and site copies as usual: the shared code
